@@ -1,5 +1,4 @@
-// index.html lit cette clé et écoute ces événements pour charger la mesure d'audience :
-// toute modification ici doit rester synchronisée avec le script de consentement de index.html.
+// Le garde-fou de la mesure d'audience (analytics-gate.ts) lit ce choix et écoute ces événements.
 const COOKIE_KEY = "cookie_consent";
 const COOKIE_EXPIRY_DAYS = 365;
 

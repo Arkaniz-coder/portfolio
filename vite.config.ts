@@ -1,7 +1,6 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
-import { criticalCssPlugin } from "./vite-plugin-critical-css";
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -12,7 +11,7 @@ export default defineConfig({
       overlay: false,
     },
   },
-  plugins: [react(), criticalCssPlugin()],
+  plugins: [react()],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
@@ -20,7 +19,7 @@ export default defineConfig({
   },
   build: {
     sourcemap: false,
-    // Don't inline images as base64 — keeps them as separate files for preloading
+    // Aucun fichier n'est intégré en « data: » dans le code : la protection du site n'autorise que ses propres fichiers.
     assetsInlineLimit: 0,
     rollupOptions: {
       output: {

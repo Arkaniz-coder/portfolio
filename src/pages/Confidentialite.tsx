@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 const Confidentialite = () => {
   return (
-    <section className="py-20 px-4">
+    <section className="pt-32 sm:pt-36 pb-20 px-4">
       <div className="container max-w-4xl">
         <AnimateOnScroll>
           <div className="mb-12">
@@ -22,7 +22,7 @@ const Confidentialite = () => {
         </AnimateOnScroll>
 
         {/* Responsable du traitement */}
-        <AnimateOnScroll animation="fadeUp" delay={0.1}>
+        <AnimateOnScroll>
           <div className="mb-12">
             <h2 className="text-2xl font-bold mb-4">
               1. Responsable du traitement
@@ -58,7 +58,7 @@ const Confidentialite = () => {
         </AnimateOnScroll>
 
         {/* Base légale */}
-        <AnimateOnScroll animation="fadeUp" delay={0.15}>
+        <AnimateOnScroll>
           <div className="mb-12">
             <h2 className="text-2xl font-bold mb-4">
               2. Base légale du traitement
@@ -101,7 +101,7 @@ const Confidentialite = () => {
         </AnimateOnScroll>
 
         {/* Données collectées */}
-        <AnimateOnScroll animation="fadeUp" delay={0.2}>
+        <AnimateOnScroll>
           <div className="mb-12">
             <h2 className="text-2xl font-bold mb-4">
               3. Données personnelles collectées
@@ -154,7 +154,7 @@ const Confidentialite = () => {
         </AnimateOnScroll>
 
         {/* Utilisation des données */}
-        <AnimateOnScroll animation="fadeUp" delay={0.3}>
+        <AnimateOnScroll>
           <div className="mb-12">
             <h2 className="text-2xl font-bold mb-4">
               4. Finalités du traitement
@@ -186,7 +186,7 @@ const Confidentialite = () => {
         </AnimateOnScroll>
 
         {/* Cookies */}
-        <AnimateOnScroll animation="fadeUp" delay={0.4}>
+        <AnimateOnScroll>
           <div className="mb-12">
             <h2 className="text-2xl font-bold mb-4">
               5. Cookies et traceurs
@@ -210,6 +210,12 @@ const Confidentialite = () => {
                     <strong>cookie_consent</strong> — Mémorise votre choix
                     concernant les cookies (durée : 12 mois)
                   </li>
+                  <li>
+                    <strong>page_rechargee_le</strong> — Mémorise l'heure du
+                    dernier rechargement automatique d'une page qui n'a pas pu
+                    s'afficher, pour ne pas la recharger en boucle (effacé à la
+                    fermeture de l'onglet)
+                  </li>
                 </ul>
               </div>
               <div className="mt-4">
@@ -232,7 +238,7 @@ const Confidentialite = () => {
         </AnimateOnScroll>
 
         {/* Partage des données */}
-        <AnimateOnScroll animation="fadeUp" delay={0.5}>
+        <AnimateOnScroll>
           <div className="mb-12">
             <h2 className="text-2xl font-bold mb-4">
               6. Destinataires des données
@@ -273,7 +279,7 @@ const Confidentialite = () => {
         </AnimateOnScroll>
 
         {/* Transferts hors UE */}
-        <AnimateOnScroll animation="fadeUp" delay={0.55}>
+        <AnimateOnScroll>
           <div className="mb-12">
             <h2 className="text-2xl font-bold mb-4">
               7. Transferts de données hors UE
@@ -291,7 +297,7 @@ const Confidentialite = () => {
         </AnimateOnScroll>
 
         {/* Sécurité des données */}
-        <AnimateOnScroll animation="fadeUp" delay={0.6}>
+        <AnimateOnScroll>
           <div className="mb-12">
             <h2 className="text-2xl font-bold mb-4">
               8. Sécurité des données
@@ -324,7 +330,7 @@ const Confidentialite = () => {
         </AnimateOnScroll>
 
         {/* Durée de conservation */}
-        <AnimateOnScroll animation="fadeUp" delay={0.7}>
+        <AnimateOnScroll>
           <div className="mb-12">
             <h2 className="text-2xl font-bold mb-4">
               9. Durée de conservation
@@ -381,7 +387,7 @@ const Confidentialite = () => {
         </AnimateOnScroll>
 
         {/* Droits RGPD */}
-        <AnimateOnScroll animation="fadeUp" delay={0.8}>
+        <AnimateOnScroll>
           <div className="mb-12">
             <h2 className="text-2xl font-bold mb-4">
               10. Vos droits (RGPD)
@@ -438,7 +444,7 @@ const Confidentialite = () => {
         </AnimateOnScroll>
 
         {/* Exercer vos droits */}
-        <AnimateOnScroll animation="fadeUp" delay={0.9}>
+        <AnimateOnScroll>
           <div className="mb-12">
             <h2 className="text-2xl font-bold mb-4">
               11. Exercer vos droits
@@ -467,7 +473,7 @@ const Confidentialite = () => {
         </AnimateOnScroll>
 
         {/* Modifications */}
-        <AnimateOnScroll animation="fadeUp" delay={1}>
+        <AnimateOnScroll>
           <div className="mb-12">
             <h2 className="text-2xl font-bold mb-4">
               12. Modifications de cette politique
@@ -485,7 +491,7 @@ const Confidentialite = () => {
         </AnimateOnScroll>
 
         {/* Contact */}
-        <AnimateOnScroll animation="fadeUp" delay={1.1}>
+        <AnimateOnScroll>
           <div>
             <h2 className="text-2xl font-bold mb-4">
               13. Contact

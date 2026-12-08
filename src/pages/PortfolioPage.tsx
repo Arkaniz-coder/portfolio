@@ -1,6 +1,6 @@
 import AnimateOnScroll, { StaggerContainer, StaggerItem } from "@/components/AnimateOnScroll";
 import { motion } from "framer-motion";
-import { Target, Palette, FolderOpen, Smartphone, ExternalLink, Gamepad2, Coins, Users, FlaskConical } from "lucide-react";
+import { Target, Palette, FolderOpen, Smartphone, ExternalLink, Gamepad2, Coins, Users, FlaskConical, Quote } from "lucide-react";
 import portfolioMockup from "@/assets/portfolio-mockup.jpg";
 import levelaunchMockup from "@/assets/levelaunch-mockup.jpg";
 
@@ -26,13 +26,13 @@ const PortfolioPage = () => {
   return (
     <>
       {/* Hero Section — Split layout (unique to Portfolio) */}
-      <section className="py-24 pt-36 px-4 border-b border-border/30 gradient-mesh-subtle">
+      <section className="py-24 pt-36 px-4 border-b border-border halo-soft">
         <div className="container max-w-6xl">
           <div className="grid md:grid-cols-[1fr_auto] gap-12 items-end">
             <AnimateOnScroll animation="fadeLeft">
               <div>
-                <h1 className="text-5xl md:text-7xl font-bold mb-6 tracking-tight heading-glow">
-                  Projets <span className="text-gradient">récents</span>
+                <h1 className="text-5xl md:text-7xl font-bold mb-6">
+                  Projets <span className="text-primary">récents</span>
                 </h1>
                 <p className="text-muted-foreground text-lg max-w-xl">
                   Chaque projet est une aventure. Voici le premier chapitre.
@@ -42,7 +42,7 @@ const PortfolioPage = () => {
 
             <AnimateOnScroll animation="fadeRight">
               <div className="glass-subtle border border-border rounded-xl p-6 text-center min-w-[160px]">
-                <div className="text-4xl font-bold text-gradient-animate font-display mb-1">2</div>
+                <div className="text-4xl font-bold text-primary font-display mb-1">2</div>
                 <div className="text-xs text-muted-foreground uppercase tracking-wider">Projets réalisés</div>
               </div>
             </AnimateOnScroll>
@@ -51,15 +51,15 @@ const PortfolioPage = () => {
       </section>
 
       {/* Featured Project - Sarah Rebai */}
-      <section className="py-28 px-4 ambient-shapes">
+      <section className="py-28 px-4">
         <div className="container max-w-6xl">
           <AnimateOnScroll>
             <div className="text-center mb-16">
               <div className="inline-flex items-center gap-2 glass-subtle px-4 py-2 rounded-full mb-6">
-                <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                <div className="w-2 h-2 rounded-full bg-primary" />
                 <span className="text-xs font-mono tracking-wider uppercase text-primary/80">Projet phare • 2026</span>
               </div>
-              <h2 className="text-4xl md:text-6xl font-bold mb-4 heading-glow">Sarah Rebai</h2>
+              <h2 className="text-4xl md:text-6xl font-bold mb-4">Sarah Rebai</h2>
               <p className="text-muted-foreground max-w-xl mx-auto text-lg">
                 Collaboration avec Sarah Rebai, artiste musicale, pour créer un site qui reflète son univers.
               </p>
@@ -68,7 +68,7 @@ const PortfolioPage = () => {
 
           {/* Browser Mockup */}
           <AnimateOnScroll animation="scaleIn">
-            <div className="relative rounded-2xl overflow-hidden border border-border shadow-2xl shadow-primary/10 max-w-5xl mx-auto mb-20 breathe-glow">
+            <div className="relative rounded-2xl overflow-hidden border border-border shadow-2xl shadow-black/60 max-w-5xl mx-auto mb-20">
               {/* Browser chrome */}
               <div className="bg-card/80 backdrop-blur-sm border-b border-border px-4 py-3 flex items-center gap-3">
                 <div className="flex gap-1.5">
@@ -97,7 +97,7 @@ const PortfolioPage = () => {
                 />
                 {/* Hover overlay */}
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-all duration-500 flex items-center justify-center">
-                  <span className="opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-4 group-hover:translate-y-0 bg-primary text-primary-foreground px-8 py-4 rounded-xl text-sm font-medium tracking-wider uppercase shadow-lg shadow-primary/30">
+                  <span className="opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-4 group-hover:translate-y-0 bg-primary text-primary-foreground px-8 py-4 rounded-xl font-mono text-sm font-semibold tracking-wider uppercase shadow-lg shadow-black/40">
                     Voir le site en ligne →
                   </span>
                 </div>
@@ -118,7 +118,7 @@ const PortfolioPage = () => {
                       className="flex items-start gap-4 p-5 rounded-xl glass-subtle border border-border hover:border-primary/30 transition-all duration-300 group/need"
                     >
                       <div className="relative">
-                        <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 group-hover/need:scale-110 group-hover/need:shadow-[0_0_25px_rgba(99,102,241,0.25)] transition-all duration-300">
+                        <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 group-hover/need:scale-110 transition-all duration-300">
                           <obj.icon className="w-5 h-5 text-primary" />
                         </div>
                         <span className="absolute -top-2 -right-2 text-[10px] font-mono text-primary/50">{obj.num}</span>
@@ -172,27 +172,49 @@ const PortfolioPage = () => {
                 { value: "Audio", label: "Lecteur intégré" },
               ].map((result) => (
                 <StaggerItem key={result.label}>
-                  <div className="text-center p-6 rounded-xl glass-subtle border border-border hover:border-primary/50 hover:shadow-[0_0_30px_rgba(99,102,241,0.12)] transition-all duration-500 group">
-                    <div className="text-2xl font-bold text-gradient-animate font-display mb-2 group-hover:scale-110 transition-transform duration-300">{result.value}</div>
+                  <div className="h-full text-center p-6 rounded-xl glass-subtle border border-border hover:border-primary/50 transition-all duration-500 group">
+                    <div className="text-xl font-bold text-primary font-display mb-2 group-hover:scale-110 transition-transform duration-300">{result.value}</div>
                     <div className="text-xs text-muted-foreground uppercase tracking-wider">{result.label}</div>
                   </div>
                 </StaggerItem>
               ))}
             </StaggerContainer>
           </AnimateOnScroll>
+
+          {/* Le mot de la cliente */}
+          <AnimateOnScroll>
+            <figure className="glass-subtle rounded-2xl p-8 sm:p-10 max-w-3xl mx-auto mt-20">
+              <Quote className="w-8 h-8 text-primary mb-6" aria-hidden="true" />
+              <blockquote className="text-lg sm:text-xl leading-relaxed">
+                Professionnel, réactif et créatif. Arkaniz a parfaitement compris ma vision et l'a traduite en un site élégant et fonctionnel. Le projet a été livré en 2 semaines, exactement comme prévu.
+              </blockquote>
+              <figcaption className="mt-8 flex items-center gap-4">
+                <span
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-primary/30 bg-primary/10 font-mono text-sm font-bold text-primary"
+                  aria-hidden="true"
+                >
+                  SR
+                </span>
+                <span>
+                  <span className="block font-mono text-sm font-bold uppercase tracking-[0.04em]">Sarah Rebai</span>
+                  <span className="block text-sm text-muted-foreground">Artiste musicale</span>
+                </span>
+              </figcaption>
+            </figure>
+          </AnimateOnScroll>
         </div>
       </section>
 
       {/* LeveLaunch — Projet perso */}
-      <section className="py-28 px-4 border-t border-border/30 gradient-mesh-subtle">
+      <section className="py-28 px-4 border-t border-border">
         <div className="container max-w-6xl">
           <AnimateOnScroll>
             <div className="text-center mb-16">
               <div className="inline-flex items-center gap-2 glass-subtle px-4 py-2 rounded-full mb-6">
-                <div className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
-                <span className="text-xs font-mono tracking-wider uppercase text-amber-500/90">Projet personnel • 2026</span>
+                <div className="w-2 h-2 rounded-full bg-primary" />
+                <span className="text-xs font-mono tracking-wider uppercase text-primary/90">Projet personnel • 2026</span>
               </div>
-              <h2 className="text-4xl md:text-6xl font-bold mb-4 heading-glow">LeveLaunch</h2>
+              <h2 className="text-4xl md:text-6xl font-bold mb-4">LeveLaunch</h2>
               <p className="text-muted-foreground max-w-xl mx-auto text-lg">
                 Plateforme de financement participatif pour créateurs de jeux vidéo et courts-métrages indépendants.
               </p>
@@ -201,7 +223,7 @@ const PortfolioPage = () => {
 
           {/* Browser Mockup */}
           <AnimateOnScroll animation="scaleIn">
-            <div className="relative rounded-2xl overflow-hidden border border-border shadow-2xl shadow-amber-500/10 max-w-5xl mx-auto mb-20">
+            <div className="relative rounded-2xl overflow-hidden border border-border shadow-2xl shadow-black/60 max-w-5xl mx-auto mb-20">
               {/* Browser chrome */}
               <div className="bg-card/80 backdrop-blur-sm border-b border-border px-4 py-3 flex items-center gap-3">
                 <div className="flex gap-1.5">
@@ -212,7 +234,7 @@ const PortfolioPage = () => {
                 <div className="flex-1 glass-subtle rounded-lg px-4 py-1.5 text-xs text-muted-foreground font-mono truncate text-center">
                   levelaunch.arkaniz.workers.dev
                 </div>
-                <a href="https://levelaunch.arkaniz.workers.dev/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-amber-500 transition-colors">
+                <a href="https://levelaunch.arkaniz.workers.dev/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
                   <ExternalLink className="w-4 h-4" />
                 </a>
               </div>
@@ -229,7 +251,7 @@ const PortfolioPage = () => {
                   className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-all duration-500 flex items-center justify-center">
-                  <span className="opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-4 group-hover:translate-y-0 bg-amber-500 text-black px-8 py-4 rounded-xl text-sm font-medium tracking-wider uppercase shadow-lg shadow-amber-500/30">
+                  <span className="opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-4 group-hover:translate-y-0 bg-primary text-primary-foreground px-8 py-4 rounded-xl font-mono text-sm font-semibold tracking-wider uppercase shadow-lg shadow-black/40">
                     Explorer la démo →
                   </span>
                 </div>
@@ -252,13 +274,13 @@ const PortfolioPage = () => {
                     <motion.div
                       key={obj.label}
                       whileHover={{ x: 6 }}
-                      className="flex items-start gap-4 p-5 rounded-xl glass-subtle border border-border hover:border-amber-500/30 transition-all duration-300 group/need"
+                      className="flex items-start gap-4 p-5 rounded-xl glass-subtle border border-border hover:border-primary/30 transition-all duration-300 group/need"
                     >
                       <div className="relative">
-                        <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0 group-hover/need:scale-110 group-hover/need:shadow-[0_0_25px_rgba(245,158,11,0.2)] transition-all duration-300">
-                          <obj.icon className="w-5 h-5 text-amber-500" />
+                        <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 group-hover/need:scale-110 transition-all duration-300">
+                          <obj.icon className="w-5 h-5 text-primary" />
                         </div>
-                        <span className="absolute -top-2 -right-2 text-[10px] font-mono text-amber-500/50">{obj.num}</span>
+                        <span className="absolute -top-2 -right-2 text-[10px] font-mono text-primary/50">{obj.num}</span>
                       </div>
                       <div>
                         <p className="font-semibold mb-0.5">{obj.label}</p>
@@ -287,7 +309,7 @@ const PortfolioPage = () => {
                       whileHover={{ x: 4 }}
                       className="flex items-start gap-4 group/del"
                     >
-                      <span className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0 text-amber-500 text-sm font-bold group-hover/del:bg-amber-500 group-hover/del:text-black transition-all duration-300">
+                      <span className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 text-primary text-sm font-bold group-hover/del:bg-primary group-hover/del:text-primary-foreground transition-all duration-300">
                         ✓
                       </span>
                       <span className="text-muted-foreground pt-1 group-hover/del:text-foreground transition-colors duration-300">{item}</span>
@@ -297,7 +319,7 @@ const PortfolioPage = () => {
 
                 <div className="flex flex-wrap gap-2 mt-10">
                   {["React 18", "TypeScript", "Vite", "Tailwind CSS", "Supabase", "Stripe", "Playwright", "Vitest"].map((tag) => (
-                    <span key={tag} className="glass-subtle px-3 py-1.5 rounded-lg text-xs font-mono tracking-wider text-amber-500/80 border border-amber-500/10">
+                    <span key={tag} className="glass-subtle px-3 py-1.5 rounded-lg text-xs font-mono tracking-wider text-primary/80 border border-primary/10">
                       {tag}
                     </span>
                   ))}
@@ -316,8 +338,8 @@ const PortfolioPage = () => {
                 { value: "Démo live", label: "En ligne sur Workers" },
               ].map((result) => (
                 <StaggerItem key={result.label}>
-                  <div className="text-center p-6 rounded-xl glass-subtle border border-border hover:border-amber-500/50 hover:shadow-[0_0_30px_rgba(245,158,11,0.1)] transition-all duration-500 group">
-                    <div className="text-xl font-bold text-amber-500 font-display mb-2 group-hover:scale-110 transition-transform duration-300">{result.value}</div>
+                  <div className="h-full text-center p-6 rounded-xl glass-subtle border border-border hover:border-primary/50 transition-all duration-500 group">
+                    <div className="text-xl font-bold text-primary font-display mb-2 group-hover:scale-110 transition-transform duration-300">{result.value}</div>
                     <div className="text-xs text-muted-foreground uppercase tracking-wider">{result.label}</div>
                   </div>
                 </StaggerItem>

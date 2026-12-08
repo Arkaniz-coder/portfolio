@@ -1,0 +1,5 @@
+# Signaler une faille de sécurité sur arkaniz.com
+Contact: https://wa.me/33744882821
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: fr, en
+Canonical: https://arkaniz.com/.well-known/security.txt

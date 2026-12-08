@@ -23,7 +23,8 @@ const KonamiCode = () => {
   }>>([]);
 
   const createConfetti = useCallback(() => {
-    const colors = ["#6366F1", "#818CF8", "#A5B4FC", "#C7D2FE", "#4F46E5", "#7C3AED", "#8B5CF6", "#60A5FA", "#34D399", "#FBBF24"];
+    // Les teintes du site : orange phosphore, ses nuances, et le crème du texte.
+    const colors = ["#ff8a3d", "#ffa869", "#ffc59a", "#ff6a14", "#d96a22", "#f2ede6", "#cfc8bd", "#8f8a82"];
     const newParticles = Array.from({ length: 80 }, (_, i) => ({
       id: i,
       x: Math.random() * window.innerWidth,
@@ -48,7 +49,7 @@ const KonamiCode = () => {
           setTriggered(true);
           createConfetti();
           setIndex(0);
-          // Auto-hide after 6 seconds
+          // Le message et les confettis disparaissent au bout de six secondes.
           setTimeout(() => {
             setTriggered(false);
             setParticles([]);
@@ -69,7 +70,7 @@ const KonamiCode = () => {
     <AnimatePresence>
       {triggered && (
         <>
-          {/* Confetti particles */}
+          {/* Confettis */}
           <div className="fixed inset-0 pointer-events-none z-[9999] overflow-hidden">
             {particles.map((p) => (
               <motion.div
@@ -99,7 +100,6 @@ const KonamiCode = () => {
                   height: p.size,
                   backgroundColor: p.color,
                   borderRadius: Math.random() > 0.5 ? "50%" : "2px",
-                  boxShadow: `0 0 6px ${p.color}`,
                 }}
               />
             ))}
@@ -117,7 +117,7 @@ const KonamiCode = () => {
               animate={{ scale: 1, rotate: 0 }}
               exit={{ scale: 0, rotate: 10 }}
               transition={{ type: "spring", damping: 12, stiffness: 200 }}
-              className="bg-card/95 backdrop-blur-xl border border-primary/50 rounded-2xl px-8 py-6 shadow-2xl shadow-primary/20 text-center"
+              className="glass border-primary/50 rounded-2xl px-8 py-6 shadow-2xl shadow-black/50 text-center font-mono"
             >
               <motion.p
                 className="text-4xl mb-2"
@@ -126,7 +126,7 @@ const KonamiCode = () => {
               >
                 🎮
               </motion.p>
-              <p className="text-lg font-bold text-primary mb-1">
+              <p className="text-lg font-bold uppercase tracking-[0.02em] text-primary mb-1">
                 Easter egg Konami trouvé !
               </p>
               <p className="text-sm text-muted-foreground mb-2">
@@ -135,7 +135,7 @@ const KonamiCode = () => {
               <p className="text-xs text-muted-foreground/80">
                 Envoie tes 5 screens via WhatsApp pour ta surprise.
               </p>
-              <p className="text-xs text-primary/60 mt-2 font-mono">
+              <p className="text-xs text-primary/70 mt-2">
                 ↑↑↓↓←→←→BA
               </p>
             </motion.div>

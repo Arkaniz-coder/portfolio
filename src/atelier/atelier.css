@@ -1,0 +1,420 @@
+/* ============================================================================
+   Accueil « atelier de nuit »
+   Noir graphite, orange phosphore, texte crème, une seule police (Sometype Mono)
+   en capitales. Toutes les règles sont rangées sous .atelier : rien ne déborde
+   sur les autres pages du site.
+   Sommaire : 1 page · 2 jetons et base · 3 logo fixe · 4 chargement · 5 accueil
+              6 écran (message, méthode, 3D) · 7 réalisations · 8 tablette et mobile
+              9 mouvement réduit
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Page : tant que l'accueil est affiché, la page défile sans barre visible
+   -------------------------------------------------------------------------- */
+html.atelier-on { background: #101010; scrollbar-width: none; scroll-behavior: auto !important; }
+html.atelier-on::-webkit-scrollbar { display: none; }
+html.lenis, html.lenis body { height: auto; }
+html.lenis.lenis-stopped { overflow: clip; }
+
+/* --------------------------------------------------------------------------
+   2. Jetons et base
+   -------------------------------------------------------------------------- */
+.atelier {
+  --at-bg: #101010;
+  --at-accent: #ff8a3d;
+  --at-text: #f2ede6;
+  --at-dim: rgba(242, 237, 230, .72);
+  --at-line: rgba(242, 237, 230, .2);
+  --at-pad: clamp(18px, 2.2vw, 34px);
+  --at-small: max(10.5px, .86vw);
+  --at-vh: 1vh; /* remplacé au démarrage par la hauteur réelle de la fenêtre */
+  --at-shade:
+    linear-gradient(90deg, rgba(10, 8, 7, .72) 0%, rgba(10, 8, 7, .25) 42%, rgba(10, 8, 7, 0) 60%),
+    linear-gradient(0deg, rgba(10, 8, 7, .85) 0%, rgba(10, 8, 7, 0) 30%),
+    linear-gradient(180deg, rgba(10, 8, 7, .7) 0%, rgba(10, 8, 7, 0) 18%);
+  --at-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  --at-crt: url("/atelier/ecran.webp");
+
+  overflow-x: clip;
+  background: var(--at-bg);
+  color: var(--at-text);
+  font-family: "Sometype Mono", ui-monospace, monospace;
+  font-weight: 400;
+  line-height: normal;
+  text-transform: uppercase;
+  -webkit-font-smoothing: antialiased;
+}
+
+.atelier a { color: inherit; text-decoration: none; }
+.atelier button { font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; background: none; border: 0; cursor: pointer; }
+.atelier h2, .atelier h3 { font-family: inherit; }
+.atelier :focus-visible { outline: 2px solid var(--at-accent); outline-offset: 4px; }
+
+/* Flèches : des tracés, pas des caractères de la police */
+.atelier .ico {
+  display: inline-block;
+  width: 1.05em;
+  height: 1.05em;
+  vertical-align: -.17em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: square;
+}
+.atelier .face { display: inline-block; fill: currentColor; shape-rendering: crispEdges; }
+
+/* Texte découpé en mots (.w) et en lettres (.c) pour le décodage binaire */
+.atelier .w { display: inline-block; white-space: nowrap; }
+.atelier .c { display: inline-block; white-space: pre; }
+.atelier [data-decode] .c, .atelier [data-decode-scroll] .c, .atelier .about__text .c { opacity: 0; }
+.atelier .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* --------------------------------------------------------------------------
+   3. Logo fixe
+   -------------------------------------------------------------------------- */
+.atelier .nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0 var(--at-pad);
+  pointer-events: none;
+}
+.atelier .nav > * { pointer-events: auto; }
+
+.atelier .nav__brand { display: flex; align-items: center; gap: 22px; margin-top: 16px; }
+.atelier .nav__logo { font-weight: 700; font-size: clamp(20px, 1.85vw, 27px); letter-spacing: -.045em; line-height: 1; }
+.atelier .nav__label {
+  padding-left: 22px;
+  border-left: 1px solid var(--at-line);
+  font-size: max(8.5px, .68vw);
+  line-height: 1.35;
+  letter-spacing: .04em;
+}
+
+/* --------------------------------------------------------------------------
+   4. Chargement
+   -------------------------------------------------------------------------- */
+.atelier .loader { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--at-bg); }
+.atelier .loader[data-done] { display: none; }
+.atelier .loader__in { width: min(420px, 78vw); font-size: var(--at-small); letter-spacing: .04em; opacity: 0; }
+.atelier .loader__row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+.atelier .loader__name { font-weight: 700; font-size: 1.25em; letter-spacing: -.02em; }
+.atelier .loader__pct { color: var(--at-accent); font-weight: 700; }
+.atelier .loader__bar { display: grid; grid-template-columns: repeat(25, 1fr); gap: 3px; height: 12px; }
+.atelier .loader__bar i { background: var(--at-accent); transform: skewX(-18deg); opacity: 0; }
+.atelier .loader__word { margin-top: 12px; color: var(--at-dim); }
+
+/* --------------------------------------------------------------------------
+   5. Accueil
+   -------------------------------------------------------------------------- */
+/* calque fixe : rien à cliquer, la molette et le doigt le traversent pour faire défiler la page */
+.atelier .home { position: fixed; inset: 0; z-index: 30; overflow: hidden; background: #0b0908; pointer-events: none; }
+
+.atelier .home__loop { position: absolute; inset: 0; overflow: hidden; }
+.atelier .home__loop video, .atelier .home__dive video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.atelier .home__loop::after { content: ""; position: absolute; inset: 0; background: var(--at-shade); }
+.atelier .home__grain {
+  position: absolute;
+  inset: -50%;
+  z-index: 1;
+  opacity: .07;
+  background-image: var(--at-grain);
+  animation: at-grain 1s steps(6) infinite;
+  pointer-events: none;
+}
+@keyframes at-grain {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-4%, 3%); }
+  40% { transform: translate(3%, -5%); }
+  60% { transform: translate(-6%, -2%); }
+  80% { transform: translate(5%, 4%); }
+}
+
+/* Texte de démarrage, posé sur l'écran du moniteur de la vidéo (position calculée par script) */
+.atelier .home__boot {
+  position: absolute;
+  z-index: 2;
+  font-family: inherit;
+  text-transform: none;
+  line-height: 1.62;
+  letter-spacing: .01em;
+  white-space: pre;
+  color: #ffc48a;
+  text-shadow: 0 0 6px rgba(255, 120, 40, .85), 0 0 18px rgba(255, 90, 20, .45);
+  pointer-events: none;
+}
+.atelier .home__boot b { font-weight: inherit; color: #ff7a2a; }
+.atelier .home__boot .caret { animation: at-blink 1s steps(1) infinite; }
+@keyframes at-blink { 50% { opacity: 0; } }
+
+.atelier .home__corner {
+  position: absolute;
+  right: calc(var(--at-pad) + 12px);
+  bottom: calc(86px + 1.6vw);
+  z-index: 6;
+  font-size: var(--at-small);
+  line-height: 1.45;
+  letter-spacing: .04em;
+  pointer-events: none;
+}
+
+.atelier .home__rule { position: absolute; left: 0; right: 0; bottom: 39px; z-index: 6; height: 1px; background: var(--at-line); pointer-events: none; }
+
+.atelier .home__dive { position: absolute; inset: 0; z-index: 5; background: #140602; opacity: 0; pointer-events: none; }
+.atelier .home__shade { position: absolute; inset: 0; background: var(--at-shade); }
+
+/* --------------------------------------------------------------------------
+   6. L'écran : message, méthode, ordinateur 3D
+   -------------------------------------------------------------------------- */
+.atelier .stage-wrap { position: relative; }
+.atelier .stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; background: #200a02; }
+
+.atelier .crt-bg { position: absolute; inset: 0; overflow: hidden; background: var(--at-crt) center / cover no-repeat; }
+/* lignes de balayage : le motif (4 px) descend de 160 px en boucle, sans raccord visible */
+.atelier .crt-bg::after {
+  content: "";
+  position: absolute;
+  inset: -160px 0 0;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .18) 0 2px, transparent 2px 4px);
+  mix-blend-mode: multiply;
+  animation: at-scan 7s linear infinite;
+}
+@keyframes at-scan { to { transform: translateY(160px); } }
+.atelier .crt-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, rgba(255, 120, 40, .12), transparent 60%);
+  animation: at-flicker 3.2s infinite;
+}
+@keyframes at-flicker { 0%, 100% { opacity: .85; } 47% { opacity: 1; } 49% { opacity: .7; } 52% { opacity: 1; } }
+
+.atelier .about { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 var(--at-pad); }
+.atelier .about__text {
+  max-width: 84vw;
+  font-weight: 500;
+  font-size: 3.75vw;
+  line-height: .95;
+  letter-spacing: -.045em;
+  text-align: center;
+  text-wrap: balance; /* évite un petit mot seul en bout de ligne */
+  color: #ffe6cf;
+  text-shadow: 0 0 .18em rgba(255, 110, 30, .7), 0 0 .6em rgba(255, 90, 20, .35);
+}
+.atelier .about__text strong { font-weight: inherit; color: #ffb36b; }
+.atelier .about__text .ico, .atelier .about__text .face { width: .78em; height: .78em; margin: 0 .08em; vertical-align: -.06em; filter: drop-shadow(0 0 .18em rgba(255, 110, 30, .7)); }
+
+.atelier .scene { position: absolute; top: 0; left: 0; width: 50%; height: 100%; }
+.atelier .scene::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 52%, rgba(255, 138, 61, .16), transparent 62%); }
+.atelier .scene canvas { position: relative; display: block; width: 100%; height: 100%; }
+.atelier .scene[data-off] { display: none; }
+
+/* sous 991 px, les quatre panneaux s'affichent ici, côte à côte ; au-dessus, dans .how */
+.atelier .track { display: none; }
+
+.atelier .stage-scroll { position: relative; margin-top: -100vh; margin-top: -100lvh; pointer-events: none; }
+/* la plongée : la caméra parcourt la vidéo sur cette distance de défilement, puis le message reste seul un moment */
+.atelier .stage-dive { height: 160vh; }
+.atelier .stage-spacer { height: 70vh; }
+/* cinq écrans : le panneau 01 occupe les deux premiers, puis un écran par panneau */
+.atelier .how { height: 500vh; }
+
+.atelier .panel {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  width: 50%;
+  height: 100vh;
+  margin-left: 50%;
+  padding: 76px calc(var(--at-pad) + 2px) 0 48px;
+  background: var(--at-bg);
+  border-left: 1px solid rgba(242, 237, 230, .08);
+  pointer-events: auto;
+}
+.atelier .how .panel:first-child { margin-bottom: 100vh; }
+
+.atelier .panel__label { font-weight: 400; font-size: clamp(12px, 1.2vw, 17px); letter-spacing: .03em; }
+.atelier .panel__bar { display: flex; align-items: center; margin-top: 18px; }
+.atelier .panel__bar::before { content: ""; flex: 1; height: 1px; background: var(--at-line); }
+.atelier .slashes { display: flex; gap: 5px; padding-left: 14px; }
+.atelier .slashes i {
+  width: clamp(16px, 1.5vw, 22px);
+  height: clamp(15px, 1.55vw, 23px);
+  border: 2px solid var(--at-text);
+  transform: skewX(-28deg);
+}
+.atelier .slashes i.on { background: var(--at-text); }
+
+.atelier .panel__next { align-self: flex-end; margin-top: calc(var(--at-vh) * 7.5); font-size: var(--at-small); letter-spacing: .04em; white-space: nowrap; }
+.atelier .panel__next:hover { color: var(--at-accent); }
+.atelier .panel__rule { height: 1px; margin: 12px 0 0 4.3vw; background: var(--at-line); }
+
+.atelier .panel__grid { display: grid; grid-template-columns: 4.3vw minmax(0, 1fr); }
+.atelier .panel__num { margin-top: calc(var(--at-vh) * 3.6); font-weight: 500; font-size: clamp(20px, 2.3vw, 33px); line-height: 1; }
+.atelier .panel__word {
+  margin-top: calc(var(--at-vh) * 3.6);
+  font-weight: 700;
+  font-size: 13.4vw;
+  line-height: .86;
+  letter-spacing: -.07em;
+  white-space: nowrap;
+}
+.atelier .panel__copy {
+  max-width: 30em;
+  margin-top: calc(var(--at-vh) * 4.6);
+  font-size: clamp(14px, 1.55vw, 22px);
+  line-height: 1.42;
+  letter-spacing: .02em;
+}
+
+/* --------------------------------------------------------------------------
+   7. Réalisations
+   -------------------------------------------------------------------------- */
+.atelier .credits { position: relative; overflow: hidden; overflow: clip; padding: clamp(80px, 10.5vw, 150px) 0 clamp(28px, 3vw, 44px); background: var(--at-bg); }
+.atelier .credits__title { font-weight: 700; font-size: 7.9vw; line-height: .9; letter-spacing: -.05em; text-align: center; }
+
+.atelier .marquee {
+  display: flex;
+  align-items: center;
+  height: 46px;
+  margin: clamp(28px, 3vw, 44px) var(--at-pad) 0;
+  overflow: hidden;
+  border-top: 1px solid var(--at-line);
+  border-bottom: 1px solid var(--at-line);
+}
+.atelier .marquee__strip { display: flex; flex: none; margin-left: -10vw; will-change: transform; }
+.atelier .marquee__set { display: flex; flex: none; align-items: center; }
+.atelier .marquee__set span, .atelier .marquee__set i { font-size: clamp(12px, 1.18vw, 17px); letter-spacing: .16em; white-space: nowrap; }
+.atelier .marquee__set span { padding: 0 2.3vw; }
+.atelier .marquee__set i { font-style: normal; opacity: .6; }
+
+/* carrousel : une rangée d'affiches que l'on fait glisser ; celle du centre est sélectionnée */
+.atelier .carousel { margin-top: clamp(28px, 3vw, 44px); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.atelier .carousel[data-dragging] { cursor: grabbing; }
+.atelier .carousel__slider { position: relative; display: flex; width: max-content; will-change: transform; }
+
+.atelier .cell { display: block; flex: none; width: 42.7vw; margin: 0 1.4vw; }
+.atelier .poster {
+  position: relative;
+  aspect-ratio: 960 / 590;
+  overflow: hidden;
+  border: 1px solid rgba(255, 138, 61, .4);
+  border-radius: 12px;
+  background: #1a1512;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .8);
+}
+.atelier .poster img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: top; -webkit-user-drag: none; user-select: none; }
+/* la troisième carte n'est pas un projet : c'est une invitation, affichée comme un écran */
+.atelier .poster--call { display: grid; place-items: center; background: #200a02 var(--at-crt) center / cover no-repeat; }
+.atelier .poster--call::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .18) 0 2px, transparent 2px 4px); mix-blend-mode: multiply; }
+.atelier .poster--call p {
+  position: relative;
+  z-index: 1;
+  font-weight: 500;
+  font-size: 3.1vw;
+  line-height: 1;
+  letter-spacing: -.045em;
+  text-align: center;
+  color: #ffe6cf;
+  text-shadow: 0 0 .18em rgba(255, 110, 30, .7), 0 0 .6em rgba(255, 90, 20, .35);
+}
+.atelier .cell__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 14px;
+  font-size: var(--at-small);
+  letter-spacing: .06em;
+  color: var(--at-dim);
+  opacity: 0;
+  transition: opacity .4s;
+}
+.atelier .cell[data-selected] .cell__meta { opacity: 1; }
+
+.atelier .foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 32px;
+  margin: clamp(56px, 7vw, 100px) var(--at-pad) 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--at-line);
+  font-size: var(--at-small);
+  letter-spacing: .04em;
+  color: var(--at-dim);
+}
+.atelier .foot nav { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+.atelier .foot a:hover, .atelier .foot button:hover { color: var(--at-accent); }
+
+/* --------------------------------------------------------------------------
+   8. Tablette et mobile
+   -------------------------------------------------------------------------- */
+@media (max-width: 990px) {
+  .atelier .home__corner { left: var(--at-pad); right: auto; bottom: 66px; }
+
+  .atelier .about__text { max-width: 92vw; font-size: 6.4vw; }
+
+  /* l'ordinateur reste fixe en haut ; les panneaux glissent dans la moitié basse */
+  .atelier .scene { width: 100%; height: 50%; }
+  .atelier .how .panel { display: none; }
+  .atelier .track {
+    position: absolute;
+    top: 48%;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    display: block;
+    overflow: hidden;
+    background: var(--at-bg);
+    border-top: 1px solid var(--at-line);
+  }
+  .atelier .track__in { display: flex; width: 400%; height: 100%; will-change: transform; }
+  .atelier .track .panel {
+    position: static;
+    flex: none;
+    width: 25%;
+    height: 100%;
+    margin: 0;
+    padding: 18px var(--at-pad) 0;
+    border-left: 0;
+  }
+  .atelier .panel__next { margin-top: calc(var(--at-vh) * 3); }
+  .atelier .panel__grid { grid-template-columns: 9vw minmax(0, 1fr); }
+  .atelier .panel__rule { margin-left: 9vw; }
+  .atelier .panel__num, .atelier .panel__word { margin-top: calc(var(--at-vh) * 2.4); }
+  .atelier .panel__word { font-size: 20vw; }
+  .atelier .panel__copy { margin-top: calc(var(--at-vh) * 2.6); text-wrap: pretty; }
+  .atelier .panel__copy br { display: none; } /* colonne étroite : le texte se coupe où il veut */
+
+  .atelier .credits__title { font-size: 11vw; }
+  .atelier .cell { width: 66vw; }
+  .atelier .poster--call p { font-size: 4.8vw; }
+}
+
+@media (max-width: 560px) {
+  .atelier .home__corner { font-size: 10.5px; }
+
+  .atelier .about__text { font-size: 7.6vw; }
+  .atelier .panel__word { font-size: 24vw; }
+  .atelier .panel__copy { font-size: 13px; }
+
+  .atelier .credits__title { font-size: 12.4vw; }
+  .atelier .cell { width: 70vw; }
+  .atelier .cell__meta { flex-direction: column; gap: 4px; }
+  .atelier .foot { justify-content: flex-start; }
+}
+
+/* --------------------------------------------------------------------------
+   9. Mouvement réduit
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .atelier .home__grain, .atelier .crt-bg::after, .atelier .crt-glow, .atelier .home__boot .caret { animation: none; }
+  .atelier .cell__meta { transition: none; }
+  .atelier .stage-dive { height: 50vh; } /* pas de plongée vidéo : un simple fondu, sur une distance courte */
+}

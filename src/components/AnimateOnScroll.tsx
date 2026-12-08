@@ -1,6 +1,11 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 
 type AnimationType = "fadeUp" | "fadeDown" | "fadeLeft" | "fadeRight" | "scaleIn" | "blurIn";
+
+// Un bloc apparaît dès que son bord supérieur est entré de 12 % dans la fenêtre, quelle que soit sa hauteur.
+// (Exiger une part visible du bloc, comme « 20 % », peut ne jamais arriver pour un bloc plus haut que l'écran :
+//  il resterait invisible.)
+const REVEAL: IntersectionObserverInit = { threshold: 0, rootMargin: "0px 0px -12% 0px" };
 
 const animationStyles: Record<AnimationType, { hidden: React.CSSProperties; visible: React.CSSProperties }> = {
   fadeUp: {
@@ -61,7 +66,7 @@ const AnimateOnScroll = ({
           setIsVisible(false);
         }
       },
-      { threshold: 0.2 }
+      REVEAL,
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -86,7 +91,11 @@ const AnimateOnScroll = ({
 
 export default AnimateOnScroll;
 
-// Stagger container for children — CSS-only version
+// Vrai dès que le groupe est à l'écran : ses éléments lancent alors leur apparition.
+// (Un StaggerItem posé hors d'un groupe apparaît tout de suite.)
+const StaggerReady = createContext(true);
+
+// Groupe d'éléments (StaggerItem) qui apparaissent une fois le groupe à l'écran.
 export const StaggerContainer = ({
   children,
   className = "",
@@ -107,19 +116,24 @@ export const StaggerContainer = ({
           observer.disconnect();
         }
       },
-      { threshold: 0.2 }
+      REVEAL,
     );
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
+  // Les éléments restent les enfants directs du groupe, apparus ou non : la grille ou l'espacement donnés par
+  // « className » s'appliquent dès le départ, et rien ne se déplace dans la page au moment de l'apparition.
   return (
-    <div ref={ref} className={className}>
-      {isVisible ? children : <div style={{ opacity: 0 }}>{children}</div>}
-    </div>
+    <StaggerReady.Provider value={isVisible}>
+      <div ref={ref} className={className}>
+        {children}
+      </div>
+    </StaggerReady.Provider>
   );
 };
 
+// « index » retarde l'élément de 0,1 s par rang, pour une apparition en cascade.
 export const StaggerItem = ({
   children,
   className = "",
@@ -129,14 +143,17 @@ export const StaggerItem = ({
   className?: string;
   index?: number;
 }) => {
+  const ready = useContext(StaggerReady);
+
   return (
     <div
       className={className}
       style={{
         opacity: 0,
         transform: "translateY(30px)",
-        animation: "hero-fade-up 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards",
-        animationDelay: `${index * 0.1}s`,
+        // Le délai est écrit dans le raccourci : posé à part (animationDelay), il serait remis à zéro
+        // au moment où « animation » change.
+        animation: ready ? `fade-up 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) ${index * 0.1}s forwards` : "none",
       }}
     >
       {children}

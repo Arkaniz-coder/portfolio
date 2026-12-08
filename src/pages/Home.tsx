@@ -1,34 +1,42 @@
-import { lazy, Suspense } from "react";
-import Hero from "@/components/Hero";
-import SectionDivider from "@/components/SectionDivider";
-
-// Lazy-load below-fold components to reduce initial JS execution
-const MarqueeTicker = lazy(() => import("@/components/MarqueeTicker"));
-const WhyArkaniz = lazy(() => import("@/components/WhyArkaniz"));
-const WorkProcess = lazy(() => import("@/components/WorkProcess"));
-const ServicesOffres = lazy(() => import("@/components/ServicesOffres"));
-const StatsSection = lazy(() => import("@/components/StatsSection"));
-const Testimonials = lazy(() => import("@/components/Testimonials"));
-const FAQPreview = lazy(() => import("@/components/FAQPreview"));
+import Atelier from "@/atelier/Atelier";
+import EasterEggToast from "@/components/EasterEggToast";
+import { useClickCount, useEasterEgg } from "@/hooks/use-easter-egg";
 
 const Home = () => {
+  const logoEgg = useEasterEgg();
+  const faceEgg = useEasterEgg();
+  const dotEgg = useEasterEgg();
+
+  // Easter egg 1/5 : trois clics rapprochés sur le logo. Easter egg 3/5 : cinq clics sur le point du copyright.
+  const onLogoClick = useClickCount(3, logoEgg.trigger, 500);
+  const onDotClick = useClickCount(5, dotEgg.trigger);
+
   return (
     <>
-      <Hero />
-      <Suspense fallback={null}>
-        <MarqueeTicker />
-        <WhyArkaniz />
-        <SectionDivider variant="dots" />
-        <WorkProcess />
-        <SectionDivider variant="line" />
-        <ServicesOffres />
-        <StatsSection />
-        <SectionDivider variant="dots" />
-        <Testimonials />
-        <SectionDivider variant="line" />
-        <FAQPreview />
-        <SectionDivider variant="dots" />
-      </Suspense>
+      {/* Easter egg 2/5 : un clic sur le petit visage en pixels de la phrase de présentation. */}
+      <Atelier onLogoClick={onLogoClick} onFaceClick={faceEgg.trigger} onDotClick={onDotClick} />
+
+      <EasterEggToast
+        show={logoEgg.show}
+        emoji="🏆"
+        eggNumber="1/5"
+        message="Tu es persistant, j'aime ça ! Continue à fouiller..."
+        onClose={logoEgg.close}
+      />
+      <EasterEggToast
+        show={faceEgg.show}
+        emoji="🎯"
+        eggNumber="2/5"
+        message="T'as l'œil ! Il en reste 3, bonne chance."
+        onClose={faceEgg.close}
+      />
+      <EasterEggToast
+        show={dotEgg.show}
+        emoji="🔥"
+        eggNumber="3/5"
+        message="Bien joué ! Tu chauffes, encore 2 à trouver..."
+        onClose={dotEgg.close}
+      />
     </>
   );
 };

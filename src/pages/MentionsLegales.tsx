@@ -2,7 +2,7 @@ import AnimateOnScroll from "@/components/AnimateOnScroll";
 
 const MentionsLegales = () => {
   return (
-    <section className="py-20 px-4">
+    <section className="pt-32 sm:pt-36 pb-20 px-4">
       <div className="container max-w-4xl">
         <AnimateOnScroll>
           <div className="mb-12">
@@ -18,7 +18,7 @@ const MentionsLegales = () => {
         </AnimateOnScroll>
 
         {/* Identification */}
-        <AnimateOnScroll animation="fadeUp" delay={0.1}>
+        <AnimateOnScroll>
           <div className="mb-12">
             <h2 className="text-2xl font-bold mb-4">1. Identification du site</h2>
             <div className="space-y-4 text-muted-foreground">
@@ -51,7 +51,7 @@ const MentionsLegales = () => {
         </AnimateOnScroll>
 
         {/* Hébergement */}
-        <AnimateOnScroll animation="fadeUp" delay={0.2}>
+        <AnimateOnScroll>
           <div className="mb-12">
             <h2 className="text-2xl font-bold mb-4">2. Hébergement</h2>
             <div className="space-y-4 text-muted-foreground">
@@ -74,7 +74,7 @@ const MentionsLegales = () => {
         </AnimateOnScroll>
 
         {/* Propriété intellectuelle */}
-        <AnimateOnScroll animation="fadeUp" delay={0.3}>
+        <AnimateOnScroll>
           <div className="mb-12">
             <h2 className="text-2xl font-bold mb-4">
               3. Propriété intellectuelle
@@ -97,7 +97,7 @@ const MentionsLegales = () => {
         </AnimateOnScroll>
 
         {/* Contenus et responsabilité */}
-        <AnimateOnScroll animation="fadeUp" delay={0.4}>
+        <AnimateOnScroll>
           <div className="mb-12">
             <h2 className="text-2xl font-bold mb-4">
               4. Contenus et responsabilité
@@ -119,7 +119,7 @@ const MentionsLegales = () => {
         </AnimateOnScroll>
 
         {/* Données personnelles et RGPD */}
-        <AnimateOnScroll animation="fadeUp" delay={0.5}>
+        <AnimateOnScroll>
           <div className="mb-12">
             <h2 className="text-2xl font-bold mb-4">
               5. Données personnelles et RGPD
@@ -141,7 +141,7 @@ const MentionsLegales = () => {
         </AnimateOnScroll>
 
         {/* Limitation de responsabilité */}
-        <AnimateOnScroll animation="fadeUp" delay={0.6}>
+        <AnimateOnScroll>
           <div className="mb-12">
             <h2 className="text-2xl font-bold mb-4">
               6. Limitation de responsabilité
@@ -162,7 +162,7 @@ const MentionsLegales = () => {
         </AnimateOnScroll>
 
         {/* Liens externes */}
-        <AnimateOnScroll animation="fadeUp" delay={0.7}>
+        <AnimateOnScroll>
           <div className="mb-12">
             <h2 className="text-2xl font-bold mb-4">7. Liens externes</h2>
             <div className="space-y-4 text-muted-foreground">
@@ -178,7 +178,7 @@ const MentionsLegales = () => {
         </AnimateOnScroll>
 
         {/* Cookies et traces */}
-        <AnimateOnScroll animation="fadeUp" delay={0.8}>
+        <AnimateOnScroll>
           <div className="mb-12">
             <h2 className="text-2xl font-bold mb-4">8. Cookies et traces</h2>
             <div className="space-y-4 text-muted-foreground">
@@ -192,7 +192,7 @@ const MentionsLegales = () => {
         </AnimateOnScroll>
 
         {/* Modification des mentions légales */}
-        <AnimateOnScroll animation="fadeUp" delay={0.9}>
+        <AnimateOnScroll>
           <div className="mb-12">
             <h2 className="text-2xl font-bold mb-4">
               9. Modification des mentions légales
@@ -210,7 +210,7 @@ const MentionsLegales = () => {
         </AnimateOnScroll>
 
         {/* Contact */}
-        <AnimateOnScroll animation="fadeUp" delay={1}>
+        <AnimateOnScroll>
           <div>
             <h2 className="text-2xl font-bold mb-4">10. Questions</h2>
             <div className="space-y-4 text-muted-foreground">

@@ -111,13 +111,13 @@ const FaqPage = () => {
   return (
     <>
       {/* Hero — Split layout with sidebar card (unique to FAQ) */}
-      <section className="py-16 sm:py-24 pt-28 sm:pt-36 px-4 gradient-mesh-subtle">
+      <section className="py-16 sm:py-24 pt-28 sm:pt-36 px-4 halo-soft">
         <div className="container max-w-5xl">
           <div className="grid md:grid-cols-[1fr_auto] gap-8 sm:gap-12 items-end">
             <AnimateOnScroll animation="fadeLeft">
               <div>
-                <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold mb-4 sm:mb-6 tracking-tight heading-glow">
-                  Vos <span className="text-gradient">questions</span>
+                <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold mb-4 sm:mb-6">
+                  Vos <span className="text-primary">questions</span>
                 </h1>
                 <p className="text-muted-foreground text-base sm:text-lg">
                   Tout ce qu'il faut savoir avant de se lancer.{" "}
@@ -128,7 +128,7 @@ const FaqPage = () => {
 
             <AnimateOnScroll animation="fadeRight">
               <div className="glass-subtle border border-border rounded-xl p-6 text-center min-w-[160px] hidden md:block">
-                <div className="text-3xl font-bold text-gradient-animate font-display mb-1">24h</div>
+                <div className="text-3xl font-bold text-primary font-display mb-1">24h</div>
                 <div className="text-xs text-muted-foreground uppercase tracking-wider">Temps de réponse</div>
               </div>
             </AnimateOnScroll>
@@ -137,13 +137,13 @@ const FaqPage = () => {
       </section>
 
       {/* Mythes vs Réalité — en premier */}
-      <section className="py-16 sm:py-28 px-4 gradient-mesh">
+      <section className="py-16 sm:py-28 px-4 border-t border-border">
         <div className="container max-w-4xl">
           <AnimateOnScroll>
             <div className="text-center mb-8 sm:mb-12">
               <p className="label-mono mb-4 text-center">Idées reçues</p>
               <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold">
-                Mythes <span className="text-muted-foreground">vs</span> <span className="text-gradient">Réalité</span>
+                Mythes <span className="text-muted-foreground">vs</span> <span className="text-primary">Réalité</span>
               </h2>
             </div>
           </AnimateOnScroll>
@@ -178,13 +178,13 @@ const FaqPage = () => {
       </section>
 
       {/* FAQ Accordion — vos questions */}
-      <section className="py-16 sm:py-28 px-4 ambient-shapes">
+      <section className="py-16 sm:py-28 px-4 border-t border-border">
         <div className="container max-w-3xl">
           <AnimateOnScroll>
             <div className="text-center mb-8 sm:mb-12">
               <p className="label-mono mb-4 text-center">Vos questions</p>
               <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold">
-                Les réponses <span className="text-gradient">concrètes</span>
+                Les réponses <span className="text-primary">concrètes</span>
               </h2>
             </div>
           </AnimateOnScroll>
@@ -199,13 +199,13 @@ const FaqPage = () => {
       </section>
 
       {/* Pas trouvé la réponse ? */}
-      <section className="py-16 sm:py-28 px-4">
+      <section className="py-16 sm:py-28 px-4 border-t border-border">
         <div className="container max-w-2xl">
           <AnimateOnScroll>
             <div className="text-center mb-8 sm:mb-12">
               <p className="label-mono mb-4 text-center">Votre question</p>
               <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-4">
-                Pas trouvé la <span className="text-gradient">réponse</span> ?
+                Pas trouvé la <span className="text-primary">réponse</span> ?
               </h2>
               <p className="text-muted-foreground text-sm sm:text-base">
                 Écrivez-moi directement, je vous réponds sous 24h.
@@ -218,7 +218,7 @@ const FaqPage = () => {
               <Button
                 asChild
                 size="lg"
-                className="bg-[hsl(239_84%_50%)] text-white hover:bg-[hsl(239_84%_55%)] px-10 py-6 text-sm tracking-[0.15em] uppercase font-semibold rounded-xl hover:shadow-[0_0_40px_rgba(99,102,241,0.4)] hover:scale-[1.02] transition-all duration-300"
+                className="px-10 py-6 text-sm tracking-[0.15em] uppercase font-semibold rounded-xl hover:scale-[1.02] transition-all duration-300"
               >
                 <a href="https://wa.me/33744882821" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2">
                   <MessageCircle className="w-4 h-4" />

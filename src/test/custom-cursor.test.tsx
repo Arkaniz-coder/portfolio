@@ -74,4 +74,23 @@ describe("curseur personnalisé", () => {
     expect(dot.style.opacity).toBe("0");
     expect(dot.style.transform).toBe("translate3d(-100px, -100px, 0)");
   });
+
+  // Le style du site ne masque le curseur du système que sur « html.cursor-dot-on » :
+  // tant que le point n'est pas là pour le remplacer, la souris doit rester visible.
+  it("ne fait masquer le curseur du système qu'une fois en place, et le rend en partant", () => {
+    const html = document.documentElement;
+    expect(html.classList.contains("cursor-dot-on")).toBe(false);
+
+    const { unmount } = render(<CustomCursor />);
+    expect(html.classList.contains("cursor-dot-on")).toBe(true);
+
+    unmount();
+    expect(html.classList.contains("cursor-dot-on")).toBe(false);
+  });
+
+  it("laisse le curseur du système en place sur écran tactile ou étroit", () => {
+    simulateDevice(false);
+    render(<CustomCursor />);
+    expect(document.documentElement.classList.contains("cursor-dot-on")).toBe(false);
+  });
 });

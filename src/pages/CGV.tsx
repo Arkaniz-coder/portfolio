@@ -3,7 +3,7 @@ import AnimateOnScroll from "@/components/AnimateOnScroll";
 
 const CGV = () => {
   return (
-    <section className="py-20 px-4">
+    <section className="pt-32 sm:pt-36 pb-20 px-4">
       <div className="container max-w-4xl">
         <AnimateOnScroll>
           <div className="mb-12">
@@ -20,7 +20,7 @@ const CGV = () => {
         </AnimateOnScroll>
 
         {/* Objet */}
-        <AnimateOnScroll animation="fadeUp" delay={0.1}>
+        <AnimateOnScroll>
           <div className="mb-12">
             <h2 className="text-2xl font-bold mb-4">1. Objet</h2>
             <div className="space-y-4 text-muted-foreground">
@@ -40,7 +40,7 @@ const CGV = () => {
         </AnimateOnScroll>
 
         {/* Champ d'application */}
-        <AnimateOnScroll animation="fadeUp" delay={0.2}>
+        <AnimateOnScroll>
           <div className="mb-12">
             <h2 className="text-2xl font-bold mb-4">
               2. Champ d'application et services
@@ -61,7 +61,7 @@ const CGV = () => {
         </AnimateOnScroll>
 
         {/* Devis et acceptation */}
-        <AnimateOnScroll animation="fadeUp" delay={0.3}>
+        <AnimateOnScroll>
           <div className="mb-12">
             <h2 className="text-2xl font-bold mb-4">3. Devis et acceptation</h2>
             <div className="space-y-4 text-muted-foreground">
@@ -80,7 +80,7 @@ const CGV = () => {
         </AnimateOnScroll>
 
         {/* Tarification */}
-        <AnimateOnScroll animation="fadeUp" delay={0.4}>
+        <AnimateOnScroll>
           <div className="mb-12">
             <h2 className="text-2xl font-bold mb-4">4. Tarification</h2>
             <div className="space-y-4 text-muted-foreground">
@@ -98,7 +98,7 @@ const CGV = () => {
         </AnimateOnScroll>
 
         {/* Conditions de paiement */}
-        <AnimateOnScroll animation="fadeUp" delay={0.5}>
+        <AnimateOnScroll>
           <div className="mb-12">
             <h2 className="text-2xl font-bold mb-4">
               5. Conditions de paiement
@@ -152,7 +152,7 @@ const CGV = () => {
         </AnimateOnScroll>
 
         {/* Révisions et modifications */}
-        <AnimateOnScroll animation="fadeUp" delay={0.6}>
+        <AnimateOnScroll>
           <div className="mb-12">
             <h2 className="text-2xl font-bold mb-4">
               6. Révisions et modifications
@@ -172,7 +172,7 @@ const CGV = () => {
         </AnimateOnScroll>
 
         {/* Délais de livraison */}
-        <AnimateOnScroll animation="fadeUp" delay={0.7}>
+        <AnimateOnScroll>
           <div className="mb-12">
             <h2 className="text-2xl font-bold mb-4">7. Délais de livraison</h2>
             <div className="space-y-4 text-muted-foreground">
@@ -191,7 +191,7 @@ const CGV = () => {
         </AnimateOnScroll>
 
         {/* Livraison et acceptation */}
-        <AnimateOnScroll animation="fadeUp" delay={0.8}>
+        <AnimateOnScroll>
           <div className="mb-12">
             <h2 className="text-2xl font-bold mb-4">
               8. Livraison et acceptation
@@ -212,7 +212,7 @@ const CGV = () => {
         </AnimateOnScroll>
 
         {/* Responsabilité et garanties */}
-        <AnimateOnScroll animation="fadeUp" delay={0.9}>
+        <AnimateOnScroll>
           <div className="mb-12">
             <h2 className="text-2xl font-bold mb-4">
               9. Responsabilité et garanties
@@ -238,7 +238,7 @@ const CGV = () => {
         </AnimateOnScroll>
 
         {/* Propriété intellectuelle */}
-        <AnimateOnScroll animation="fadeUp" delay={1}>
+        <AnimateOnScroll>
           <div className="mb-12">
             <h2 className="text-2xl font-bold mb-4">
               10. Propriété intellectuelle
@@ -259,7 +259,7 @@ const CGV = () => {
         </AnimateOnScroll>
 
         {/* Annulation et résiliation */}
-        <AnimateOnScroll animation="fadeUp" delay={1.1}>
+        <AnimateOnScroll>
           <div className="mb-12">
             <h2 className="text-2xl font-bold mb-4">
               11. Annulation et résiliation
@@ -281,7 +281,7 @@ const CGV = () => {
         </AnimateOnScroll>
 
         {/* Clients consommateurs */}
-        <AnimateOnScroll animation="fadeUp" delay={1.2}>
+        <AnimateOnScroll>
           <div className="mb-12">
             <h2 className="text-2xl font-bold mb-4">12. Clients consommateurs</h2>
             <div className="space-y-4 text-muted-foreground">
@@ -366,7 +366,7 @@ const CGV = () => {
         </AnimateOnScroll>
 
         {/* Confidentialité */}
-        <AnimateOnScroll animation="fadeUp" delay={1.3}>
+        <AnimateOnScroll>
           <div className="mb-12">
             <h2 className="text-2xl font-bold mb-4">13. Confidentialité</h2>
             <div className="space-y-4 text-muted-foreground">
@@ -379,7 +379,7 @@ const CGV = () => {
         </AnimateOnScroll>
 
         {/* Données personnelles */}
-        <AnimateOnScroll animation="fadeUp" delay={1.4}>
+        <AnimateOnScroll>
           <div className="mb-12">
             <h2 className="text-2xl font-bold mb-4">14. Données personnelles</h2>
             <div className="space-y-4 text-muted-foreground">
@@ -400,7 +400,7 @@ const CGV = () => {
         </AnimateOnScroll>
 
         {/* Droit applicable */}
-        <AnimateOnScroll animation="fadeUp" delay={1.5}>
+        <AnimateOnScroll>
           <div className="mb-12">
             <h2 className="text-2xl font-bold mb-4">15. Droit applicable</h2>
             <div className="space-y-4 text-muted-foreground">
@@ -415,7 +415,7 @@ const CGV = () => {
         </AnimateOnScroll>
 
         {/* Contact */}
-        <AnimateOnScroll animation="fadeUp" delay={1.6}>
+        <AnimateOnScroll>
           <div>
             <h2 className="text-2xl font-bold mb-4">16. Questions et support</h2>
             <div className="space-y-4 text-muted-foreground">

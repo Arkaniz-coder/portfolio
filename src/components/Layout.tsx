@@ -1,83 +1,58 @@
 import { Outlet, useLocation } from "react-router-dom";
 import Header from "./Header";
 import GrainOverlay from "./GrainOverlay";
-import { lazy, Suspense, useEffect, useState, useRef } from "react";
+import Footer from "./Footer";
+import ScrollProgress from "./ScrollProgress";
+import ContactPopup from "./ContactPopup";
+import { useEffect, useState, useRef } from "react";
 
-// Lazy-load non-critical components to reduce initial JS bundle
-const Footer = lazy(() => import("./Footer"));
-const ScrollProgress = lazy(() => import("./ScrollProgress"));
-const FloatingParticles = lazy(() => import("./FloatingParticles"));
-const CustomCursor = lazy(() => import("./CustomCursor"));
-const KonamiCode = lazy(() => import("./KonamiCode"));
-const ContactPopup = lazy(() => import("./ContactPopup"));
-const CookieConsent = lazy(() => import("./CookieConsent"));
-
+/* Cadre des pages intérieures (portfolio, FAQ, pages légales). L'accueil a sa propre mise en page.
+   Le curseur, le bandeau cookies et le code Konami sont posés une fois pour tout le site, dans App.
+   Le pied de page, la barre de lecture et la fenêtre de contact arrivent avec le site, pas dans des fichiers
+   à part : une page intérieure ne dépend ainsi que d'un seul fichier, le sien. */
 const Layout = () => {
   const location = useLocation();
   const [contactOpen, setContactOpen] = useState(false);
   const mainRef = useRef<HTMLElement>(null);
 
-  // Scroll to top on route change
+  // Chaque nouvelle page s'ouvre en haut.
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [location.pathname]);
 
-  // Page enter animation on route change
+  // Apparition du contenu à chaque changement de page.
   useEffect(() => {
     const el = mainRef.current;
     if (!el) return;
-    // Reset animation
     el.style.animation = "none";
-    // Force reflow
-    void el.offsetHeight;
+    void el.offsetHeight; // fait repartir l'animation de zéro
     el.style.animation = "page-enter 0.4s cubic-bezier(0.25, 0.1, 0.25, 1) forwards";
   }, [location.pathname]);
-
-  // Easter egg #4: console message
-  useEffect(() => {
-    console.log(
-      "%c🔍 Easter egg 4/5 trouvé !",
-      "color: #6366F1; font-size: 18px; font-weight: bold;"
-    );
-    console.log(
-      "%cTu fouilles dans la console ? Bien joué. Plus qu'un seul à trouver... N'oublie pas le screenshot !",
-      "color: #6366F1; font-size: 14px;"
-    );
-    console.log(
-      "%c→ wa.me/33744882821",
-      "color: #6366F1; font-size: 12px;"
-    );
-  }, []);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       <GrainOverlay />
-      <Suspense fallback={null}>
-        <CustomCursor />
-        <ScrollProgress />
-        <FloatingParticles />
-        <KonamiCode />
-      </Suspense>
+      <ScrollProgress />
       <Header />
+      {/* overflow-x-clip : un bloc qui attend son apparition, décalé sur le côté, ne doit pas élargir la page sur mobile. */}
       <main
         ref={mainRef}
         key={location.pathname}
+        className="overflow-x-clip"
         style={{ animation: "page-enter 0.4s cubic-bezier(0.25, 0.1, 0.25, 1) forwards" }}
       >
         <Outlet />
       </main>
-      <Suspense fallback={null}>
-        <Footer />
-      </Suspense>
+      <Footer />
 
-      {/* Floating contact button — CSS animation instead of framer-motion */}
+      {/* Bouton de contact, toujours à portée de main */}
       <div
         className="fixed bottom-6 right-6 z-50"
         style={{ animation: "contact-pop-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1s both" }}
       >
         <button
           onClick={() => setContactOpen(!contactOpen)}
-          className="flex items-center gap-2 bg-[hsl(239_84%_50%)] text-white px-5 py-3 rounded-full shadow-[0_4px_25px_rgba(99,102,241,0.4)] hover:shadow-[0_4px_35px_rgba(99,102,241,0.6)] hover:scale-105 transition-all duration-300 text-sm font-semibold tracking-wider uppercase"
+          className="flex items-center gap-2 bg-primary text-primary-foreground px-5 py-3 rounded-full font-mono shadow-[0_4px_20px_rgba(0,0,0,0.5)] hover:scale-105 transition-transform duration-300 text-sm font-semibold tracking-wider uppercase"
           aria-label="Contact"
         >
           {contactOpen ? (
@@ -89,17 +64,8 @@ const Layout = () => {
         </button>
       </div>
 
-      {/* Contact popup — CSS animations */}
-      {contactOpen && (
-        <Suspense fallback={null}>
-          <ContactPopup onClose={() => setContactOpen(false)} />
-        </Suspense>
-      )}
-
-      {/* Cookie consent banner */}
-      <Suspense fallback={null}>
-        <CookieConsent />
-      </Suspense>
+      {/* Fenêtre de contact */}
+      {contactOpen && <ContactPopup onClose={() => setContactOpen(false)} />}
     </div>
   );
 };

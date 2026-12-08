@@ -1,18 +1,23 @@
 import { useEffect, useRef } from "react";
 
 const INTERACTIVE =
-  "a[href], button:not([disabled]), [role='button'], input, textarea, select, .cursor-pointer, .pill, .glow-card";
+  "a[href], button:not([disabled]), [role='button'], input, textarea, select, .cursor-pointer";
 
 const CustomCursor = () => {
   const dotRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Only show on desktop with fine pointer (mouse) and wide screen
+    // Seulement sur ordinateur : une souris et un écran large.
     const isDesktop = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1025px)");
     if (!isDesktop.matches) return;
 
     const dot = dotRef.current;
     if (!dot) return;
+
+    // Le style du site ne masque le curseur du système qu'à partir de cette classe : si ce composant
+    // ne se charge pas, la souris reste visible.
+    const html = document.documentElement;
+    html.classList.add("cursor-dot-on");
 
     let visible = false;
 
@@ -41,6 +46,7 @@ const CustomCursor = () => {
     document.documentElement.addEventListener("mouseleave", handleLeave);
 
     return () => {
+      html.classList.remove("cursor-dot-on");
       document.removeEventListener("mousemove", handleMouseMove);
       document.removeEventListener("mouseover", handleOver);
       document.documentElement.removeEventListener("mouseleave", handleLeave);
