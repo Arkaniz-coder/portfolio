@@ -1,5 +1,12 @@
 import { useCallback, useRef, useState } from "react";
 
+/** Messages des easter eggs annoncés par EasterEggToast. Le 3/5 existe sur l'accueil et au pied des autres pages. */
+export const EGG_TOASTS = {
+  logo: { emoji: "🏆", eggNumber: "1/5", message: "Tu es persistant, j'aime ça ! Continue à fouiller..." },
+  face: { emoji: "🎯", eggNumber: "2/5", message: "T'as l'œil ! Il en reste 3, bonne chance." },
+  dot: { emoji: "🔥", eggNumber: "3/5", message: "Bien joué ! Tu chauffes, encore 2 à trouver..." },
+};
+
 export const useEasterEgg = () => {
   const [show, setShow] = useState(false);
 

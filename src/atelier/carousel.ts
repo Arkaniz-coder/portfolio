@@ -1,4 +1,5 @@
 import { clamp } from "./math";
+import { createScope } from "./scope";
 
 /* Carrousel des réalisations : une rangée d'affiches que l'on fait glisser, à la souris, au doigt,
    à la molette ou au clavier. L'affiche choisie revient au centre comme tirée par un ressort. */
@@ -21,13 +22,8 @@ export function startCarousel(el: HTMLElement, { initial, calm }: CarouselOption
   const cells = slider ? (Array.from(slider.children) as HTMLElement[]) : [];
   if (!slider || !cells.length) return () => {};
 
-  const undo: Array<() => void> = [];
-  // E est le type d'événement attendu par le gestionnaire (PointerEvent, WheelEvent…).
-  const on = <E extends Event>(target: EventTarget, type: string, handler: (event: E) => void, options?: AddEventListenerOptions) => {
-    const listener = handler as EventListener;
-    target.addEventListener(type, listener, options);
-    undo.push(() => target.removeEventListener(type, listener, options));
-  };
+  const scope = createScope();
+  const on = scope.on;
 
   let targets: number[] = []; // centre de chaque affiche, mesuré depuis le bord gauche de la rangée
   let width = 0; // largeur visible du carrousel
@@ -183,7 +179,7 @@ export function startCarousel(el: HTMLElement, { initial, calm }: CarouselOption
     window.addEventListener("pointerup", onUp);
     window.addEventListener("pointercancel", onUp);
   });
-  undo.push(release);
+  scope.add(release);
 
   // le navigateur ne doit pas emporter l'image ou le lien pendant le glissement
   on(el, "dragstart", (event: DragEvent) => event.preventDefault());
@@ -251,7 +247,7 @@ export function startCarousel(el: HTMLElement, { initial, calm }: CarouselOption
     },
     { passive: false },
   );
-  undo.push(() => window.clearTimeout(timer));
+  scope.add(() => window.clearTimeout(timer));
 
   on(window, "resize", () => {
     measure();
@@ -264,7 +260,7 @@ export function startCarousel(el: HTMLElement, { initial, calm }: CarouselOption
 
   return () => {
     cancelAnimationFrame(frame);
-    undo.forEach((fn) => fn());
+    scope.end();
     slider.style.transform = "";
     cells.forEach((cell) => {
       cell.style.transform = "";

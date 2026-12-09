@@ -3,8 +3,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import AnimateOnScroll, { StaggerContainer, StaggerItem } from "@/components/AnimateOnScroll";
 import { ChevronDown, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { WHATSAPP } from "@/lib/contact";
 
-// FAQ Accordion Item
+// Question qui se déplie au clic
 const FaqItem = ({ question, answer }: { question: string; answer: string }) => {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -110,7 +111,7 @@ const FaqPage = () => {
 
   return (
     <>
-      {/* Hero — Split layout with sidebar card (unique to FAQ) */}
+      {/* En-tête : le titre à gauche, le temps de réponse à droite */}
       <section className="py-16 sm:py-24 pt-28 sm:pt-36 px-4 halo-soft">
         <div className="container max-w-5xl">
           <div className="grid md:grid-cols-[1fr_auto] gap-8 sm:gap-12 items-end">
@@ -121,7 +122,7 @@ const FaqPage = () => {
                 </h1>
                 <p className="text-muted-foreground text-base sm:text-lg">
                   Tout ce qu'il faut savoir avant de se lancer.{" "}
-                  <a href="https://wa.me/33744882821" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Écrivez-moi →</a>
+                  <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Écrivez-moi →</a>
                 </p>
               </div>
             </AnimateOnScroll>
@@ -177,7 +178,7 @@ const FaqPage = () => {
         </div>
       </section>
 
-      {/* FAQ Accordion — vos questions */}
+      {/* Vos questions, dépliables */}
       <section className="py-16 sm:py-28 px-4 border-t border-border">
         <div className="container max-w-3xl">
           <AnimateOnScroll>
@@ -213,14 +214,14 @@ const FaqPage = () => {
             </div>
           </AnimateOnScroll>
 
-          <AnimateOnScroll animation="fadeUp" delay={0.1}>
+          <AnimateOnScroll delay={0.1}>
             <div className="text-center">
               <Button
                 asChild
                 size="lg"
                 className="px-10 py-6 text-sm tracking-[0.15em] uppercase font-semibold rounded-xl hover:scale-[1.02] transition-all duration-300"
               >
-                <a href="https://wa.me/33744882821" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2">
+                <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2">
                   <MessageCircle className="w-4 h-4" />
                   Écrire sur WhatsApp
                 </a>
@@ -229,7 +230,6 @@ const FaqPage = () => {
           </AnimateOnScroll>
         </div>
       </section>
-
     </>
   );
 };

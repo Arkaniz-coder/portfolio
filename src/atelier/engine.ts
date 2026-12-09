@@ -5,12 +5,14 @@ import Lenis from "lenis";
 import { startCarousel } from "./carousel";
 import { CONTENT, MEDIA } from "./content";
 import { clamp, smooth } from "./math";
+import { createScope } from "./scope";
 
 /* Moteur de l'accueil. React dessine la page une fois ; ce fichier l'anime ensuite sans rien redessiner :
    il lit les éléments marqués « data-at » et ne change que leurs styles.
-   1. outils   2. défilement   3. décodage binaire   4. chargement
-   5. accueil : plongée dans l'écran, menée par le défilement   6. méthode   7. bandeau   8. démarrage
-   startAtelier renvoie la fonction qui défait tout, appelée quand on quitte la page. */
+   1. défilement   2. décodage binaire   3. chargement
+   4. accueil : plongée dans l'écran, menée par le défilement   5. méthode   6. réalisations   7. démarrage
+   Tout ce que le moteur pose est noté dans un registre (scope.ts) : startAtelier renvoie la fonction
+   qui défait tout, appelée quand on quitte la page. */
 
 gsap.registerPlugin(ScrollTrigger, ScrambleTextPlugin);
 ScrollTrigger.config({ ignoreMobileResize: true });
@@ -40,45 +42,6 @@ const easeInOutQuart = (x: number) => (x < 0.5 ? 8 * x * x * x * x : 1 - Math.po
 
 // Le chargement complet ne joue qu'une fois par visite : en revenant d'une autre page, un fondu suffit.
 let loaderPlayed = false;
-
-/* --------------------------------------------------------------------------
-   1. Outils : tout ce que le moteur pose est noté pour être retiré d'un seul geste
-   -------------------------------------------------------------------------- */
-function createScope() {
-  const undo: Array<() => void> = [];
-  const timers = new Set<number>();
-  const scope = {
-    over: false,
-    add(fn: () => void) {
-      undo.push(fn);
-    },
-    // E est le type d'événement attendu par le gestionnaire (MouseEvent, WheelEvent…).
-    on<E extends Event>(target: EventTarget, type: string, handler: (event: E) => void, options?: AddEventListenerOptions) {
-      const listener = handler as EventListener;
-      target.addEventListener(type, listener, options);
-      undo.push(() => target.removeEventListener(type, listener, options));
-    },
-    later(fn: () => void, ms: number) {
-      const id = window.setTimeout(() => {
-        timers.delete(id);
-        fn();
-      }, ms);
-      timers.add(id);
-    },
-    tick(fn: gsap.TickerCallback) {
-      gsap.ticker.add(fn);
-      undo.push(() => gsap.ticker.remove(fn));
-    },
-    end() {
-      scope.over = true;
-      timers.forEach((id) => window.clearTimeout(id));
-      timers.clear();
-      undo.reverse().forEach((fn) => fn());
-      undo.length = 0;
-    },
-  };
-  return scope;
-}
 
 export function startAtelier(root: HTMLElement): () => void {
   const html = document.documentElement;
@@ -134,7 +97,7 @@ export function startAtelier(root: HTMLElement): () => void {
   scope.add(() => root.style.removeProperty("--at-vh"));
 
   /* --------------------------------------------------------------------------
-     2. Défilement
+     1. Défilement
      -------------------------------------------------------------------------- */
   function createScroller(): Scroller {
     // mouvement réduit : défilement du navigateur, mêmes commandes
@@ -204,7 +167,7 @@ export function startAtelier(root: HTMLElement): () => void {
   });
 
   /* --------------------------------------------------------------------------
-     3. Décodage binaire : chaque lettre clignote en 0 et 1 avant de se poser
+     2. Décodage binaire : chaque lettre clignote en 0 et 1 avant de se poser
      -------------------------------------------------------------------------- */
   const letters = new WeakMap<Element, HTMLElement[]>();
   function charsOf(el: Element) {
@@ -277,7 +240,7 @@ export function startAtelier(root: HTMLElement): () => void {
   scope.add(() => sight.disconnect());
 
   /* --------------------------------------------------------------------------
-     4. Chargement
+     3. Chargement
      -------------------------------------------------------------------------- */
   function runLoader() {
     return new Promise<void>((resolve) => {
@@ -320,7 +283,7 @@ export function startAtelier(root: HTMLElement): () => void {
   }
 
   /* --------------------------------------------------------------------------
-     5. Accueil : texte de démarrage, puis plongée dans l'écran menée par le défilement
+     4. Accueil : texte de démarrage, puis plongée dans l'écran menée par le défilement
      -------------------------------------------------------------------------- */
   const captions = [home.querySelector<HTMLElement>(".home__corner"), home.querySelector<HTMLElement>(".home__rule"), bootEl]; // s'effacent dès qu'on défile
   let typing = 0;
@@ -603,7 +566,7 @@ export function startAtelier(root: HTMLElement): () => void {
   }
 
   /* --------------------------------------------------------------------------
-     6. Méthode : quatre panneaux
+     5. Méthode : quatre panneaux
      -------------------------------------------------------------------------- */
   const steps = CONTENT.steps.length;
   const firstPanel = how.querySelector<HTMLElement>(".panel");
@@ -655,7 +618,7 @@ export function startAtelier(root: HTMLElement): () => void {
   scope.add(() => onStage.disconnect());
 
   /* --------------------------------------------------------------------------
-     7. Réalisations : bandeau défilant et carrousel d'affiches
+     6. Réalisations : bandeau défilant et carrousel d'affiches
      -------------------------------------------------------------------------- */
   function initMarquee() {
     if (calm) return;
@@ -687,7 +650,7 @@ export function startAtelier(root: HTMLElement): () => void {
   scope.add(startCarousel(find("carousel"), { initial: CONTENT.firstProject, calm }));
 
   /* --------------------------------------------------------------------------
-     8. Démarrage
+     7. Démarrage
      -------------------------------------------------------------------------- */
   scope.tick(updateMethod);
   scope.tick(updateHome);

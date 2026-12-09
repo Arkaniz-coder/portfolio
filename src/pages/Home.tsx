@@ -1,6 +1,6 @@
 import Atelier from "@/atelier/Atelier";
 import EasterEggToast from "@/components/EasterEggToast";
-import { useClickCount, useEasterEgg } from "@/hooks/use-easter-egg";
+import { EGG_TOASTS, useClickCount, useEasterEgg } from "@/hooks/use-easter-egg";
 
 const Home = () => {
   const logoEgg = useEasterEgg();
@@ -16,27 +16,9 @@ const Home = () => {
       {/* Easter egg 2/5 : un clic sur le petit visage en pixels de la phrase de présentation. */}
       <Atelier onLogoClick={onLogoClick} onFaceClick={faceEgg.trigger} onDotClick={onDotClick} />
 
-      <EasterEggToast
-        show={logoEgg.show}
-        emoji="🏆"
-        eggNumber="1/5"
-        message="Tu es persistant, j'aime ça ! Continue à fouiller..."
-        onClose={logoEgg.close}
-      />
-      <EasterEggToast
-        show={faceEgg.show}
-        emoji="🎯"
-        eggNumber="2/5"
-        message="T'as l'œil ! Il en reste 3, bonne chance."
-        onClose={faceEgg.close}
-      />
-      <EasterEggToast
-        show={dotEgg.show}
-        emoji="🔥"
-        eggNumber="3/5"
-        message="Bien joué ! Tu chauffes, encore 2 à trouver..."
-        onClose={dotEgg.close}
-      />
+      <EasterEggToast {...EGG_TOASTS.logo} show={logoEgg.show} onClose={logoEgg.close} />
+      <EasterEggToast {...EGG_TOASTS.face} show={faceEgg.show} onClose={faceEgg.close} />
+      <EasterEggToast {...EGG_TOASTS.dot} show={dotEgg.show} onClose={dotEgg.close} />
     </>
   );
 };

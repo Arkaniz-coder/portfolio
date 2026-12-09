@@ -1,9 +1,8 @@
 import levelaunchMockup from "@/assets/levelaunch-mockup.jpg";
 import portfolioMockup from "@/assets/portfolio-mockup.jpg";
+import { WHATSAPP } from "@/lib/contact";
 
 /* Tous les textes de l'accueil sont regroupés ici. */
-
-export const WHATSAPP = "https://wa.me/33744882821";
 
 /** Fichiers de l'accueil, servis par le site lui-même (dossier public/atelier). */
 export const MEDIA = {
@@ -14,7 +13,7 @@ export const MEDIA = {
   model: "/atelier/ordinateur.glb",
 } as const;
 
-export interface Project {
+interface Project {
   title: string;
   kind: string;
   href: string;

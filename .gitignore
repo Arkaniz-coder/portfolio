@@ -38,6 +38,3 @@ dist-ssr
 !src/assets/*.jpg
 !public/*.png
 !public/*.webp
-nul
-plan.md
-docs/

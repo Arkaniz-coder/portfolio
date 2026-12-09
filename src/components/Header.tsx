@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { WHATSAPP } from "@/lib/contact";
 
 const navLinks = [
   { to: "/", label: "Accueil" },
@@ -75,7 +76,7 @@ const Header = () => {
           ))}
 
           <Button asChild className="text-xs tracking-[0.15em] uppercase rounded-lg hover:scale-[1.02] transition-all duration-300 px-6">
-            <a href="https://wa.me/33744882821" target="_blank" rel="noopener noreferrer">Contact</a>
+            <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">Contact</a>
           </Button>
         </nav>
 
@@ -112,7 +113,7 @@ const Header = () => {
               </Link>
             ))}
             <Button asChild className="w-full tracking-[0.15em] uppercase rounded-lg py-6">
-              <a href="https://wa.me/33744882821" target="_blank" rel="noopener noreferrer" onClick={() => setIsMenuOpen(false)}>
+              <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" onClick={() => setIsMenuOpen(false)}>
                 Contact
               </a>
             </Button>

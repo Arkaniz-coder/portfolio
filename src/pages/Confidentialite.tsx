@@ -1,5 +1,6 @@
 import AnimateOnScroll from "@/components/AnimateOnScroll";
 import { Link } from "react-router-dom";
+import { WHATSAPP } from "@/lib/contact";
 
 const Confidentialite = () => {
   return (
@@ -46,7 +47,7 @@ const Confidentialite = () => {
                 </p>
                 <p>
                   <strong className="text-foreground">Contact :</strong>{" "}
-                  <a href="https://wa.me/33744882821" className="text-primary hover:underline" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                  <a href={WHATSAPP} className="text-primary hover:underline" target="_blank" rel="noopener noreferrer">WhatsApp</a>
                 </p>
                 <p>
                   <strong className="text-foreground">Site web :</strong>{" "}
@@ -454,7 +455,7 @@ const Confidentialite = () => {
                 Pour exercer vos droits, adressez votre demande par message à :
               </p>
               <p className="font-semibold text-primary text-lg">
-                <a href="https://wa.me/33744882821" target="_blank" rel="noopener noreferrer" className="hover:underline">WhatsApp : 07 44 88 28 21</a>
+                <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="hover:underline">WhatsApp : 07 44 88 28 21</a>
               </p>
               <p>
                 Nous vous répondrons dans un délai maximum de{" "}
@@ -504,7 +505,7 @@ const Confidentialite = () => {
               <div className="glass-subtle rounded-xl p-6 space-y-2">
                 <p>
                   <strong className="text-foreground">Contact :</strong>{" "}
-                  <a href="https://wa.me/33744882821" className="text-primary hover:underline" target="_blank" rel="noopener noreferrer">WhatsApp : 07 44 88 28 21</a>
+                  <a href={WHATSAPP} className="text-primary hover:underline" target="_blank" rel="noopener noreferrer">WhatsApp : 07 44 88 28 21</a>
                 </p>
                 <p>
                   <strong className="text-foreground">Site :</strong>{" "}

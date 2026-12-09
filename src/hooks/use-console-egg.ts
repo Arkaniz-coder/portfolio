@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { WHATSAPP } from "@/lib/contact";
 
 // Une seule fois par visite, quelle que soit la page d'arrivée.
 let shown = false;
@@ -14,6 +15,6 @@ export const useConsoleEgg = () => {
       "%cTu fouilles dans la console ? Bien joué. Plus qu'un seul à trouver... N'oublie pas le screenshot !",
       style(14),
     );
-    console.log("%c→ wa.me/33744882821", style(12));
+    console.log("%c→ " + WHATSAPP.replace("https://", ""), style(12));
   }, []);
 };

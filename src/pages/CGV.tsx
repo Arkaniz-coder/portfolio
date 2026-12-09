@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
+import { WHATSAPP } from "@/lib/contact";
 
 const CGV = () => {
   return (
@@ -424,7 +425,7 @@ const CGV = () => {
                 nous contacter :
               </p>
               <p className="font-semibold text-foreground">
-                <a href="https://wa.me/33744882821" className="text-primary hover:underline" target="_blank" rel="noopener noreferrer">WhatsApp : 07 44 88 28 21</a>
+                <a href={WHATSAPP} className="text-primary hover:underline" target="_blank" rel="noopener noreferrer">WhatsApp : 07 44 88 28 21</a>
               </p>
               <p className="mt-6 text-xs">
                 <strong>Dernière mise à jour :</strong> 29 octobre 2026

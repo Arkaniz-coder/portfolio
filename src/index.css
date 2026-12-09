@@ -47,26 +47,18 @@
     --foreground: 35 32% 92.5%;        /* #f2ede6 */
 
     --card: 30 4% 9%;
-    --card-foreground: 35 32% 92.5%;
-
-    --popover: 30 4% 9%;
-    --popover-foreground: 35 32% 92.5%;
 
     --primary: 23.8 100% 62%;          /* #ff8a3d */
     --primary-foreground: 0 0% 6.3%;
 
-    --secondary: 30 4% 13%;
-    --secondary-foreground: 35 32% 92.5%;
-
-    --muted: 30 4% 13%;
     --muted-foreground: 33 6% 68%;     /* le crème à 72 % sur le fond */
 
     /* Fond des boutons discrets au survol : un gris chaud, pas l'orange */
     --accent: 30 4% 13%;
     --accent-foreground: 35 32% 92.5%;
 
+    /* Pastille « mythe » de la FAQ */
     --destructive: 0 72% 58%;
-    --destructive-foreground: 0 0% 98%;
 
     --border: 30 3% 20%;
     --input: 30 3% 20%;
@@ -187,11 +179,12 @@
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
   }
 
-  /* Barre d'avancement de la lecture : sa largeur suit le défilement */
+  /* Barre d'avancement de la lecture : sa largeur suit le défilement (ScrollProgress) */
   .scroll-progress {
     position: fixed;
     top: 0;
     left: 0;
+    width: 0;
     height: 2px;
     z-index: 9997;
     background: hsl(var(--primary));
@@ -311,12 +304,8 @@ html {
    6. Animations d'apparition, jouées une seule fois
    ------------------------------------------------------------------------ */
 
+/* Entrée d'une page intérieure, et des éléments d'un groupe (StaggerItem) */
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes page-enter {
   from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }
 }

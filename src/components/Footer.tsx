@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import AnimateOnScroll from "./AnimateOnScroll";
 import EasterEggToast from "@/components/EasterEggToast";
-import { useClickCount, useEasterEgg } from "@/hooks/use-easter-egg";
+import { EGG_TOASTS, useClickCount, useEasterEgg } from "@/hooks/use-easter-egg";
+import { WHATSAPP } from "@/lib/contact";
 import { resetCookieConsent } from "@/lib/cookie-consent";
 
 const navigation = [
@@ -44,7 +45,7 @@ const Footer = () => {
                 size="lg"
                 className="w-full sm:w-auto px-6 sm:px-10 py-5 sm:py-6 tracking-[0.15em] uppercase text-xs sm:text-sm font-semibold rounded-xl hover:scale-[1.02] transition-all duration-300"
               >
-                <a href="https://wa.me/33744882821" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2">
+                <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2">
                   Démarrer mon projet
                   <ArrowRight className="w-4 h-4" />
                 </a>
@@ -102,7 +103,7 @@ const Footer = () => {
               <ul className="space-y-3">
                 <li>
                   <a
-                    href="https://wa.me/33744882821"
+                    href={WHATSAPP}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-3 text-sm text-muted-foreground hover:text-primary transition-colors duration-300 group"
@@ -143,13 +144,7 @@ const Footer = () => {
         </div>
       </footer>
 
-      <EasterEggToast
-        show={dotEgg.show}
-        emoji="🔥"
-        eggNumber="3/5"
-        message="Bien joué ! Tu chauffes, encore 2 à trouver..."
-        onClose={dotEgg.close}
-      />
+      <EasterEggToast {...EGG_TOASTS.dot} show={dotEgg.show} onClose={dotEgg.close} />
     </>
   );
 };

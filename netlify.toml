@@ -5,8 +5,4 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# SPA fallback — toutes les routes React sont gérées par index.html
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# Les en-têtes et la redirection des adresses du site vers index.html sont dans public/_headers et public/_redirects.

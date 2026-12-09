@@ -4,7 +4,7 @@ import GrainOverlay from "./GrainOverlay";
 import Footer from "./Footer";
 import ScrollProgress from "./ScrollProgress";
 import ContactPopup from "./ContactPopup";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState } from "react";
 
 /* Cadre des pages intérieures (portfolio, FAQ, pages légales). L'accueil a sa propre mise en page.
    Le curseur, le bandeau cookies et le code Konami sont posés une fois pour tout le site, dans App.
@@ -13,20 +13,10 @@ import { useEffect, useState, useRef } from "react";
 const Layout = () => {
   const location = useLocation();
   const [contactOpen, setContactOpen] = useState(false);
-  const mainRef = useRef<HTMLElement>(null);
 
   // Chaque nouvelle page s'ouvre en haut.
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-  }, [location.pathname]);
-
-  // Apparition du contenu à chaque changement de page.
-  useEffect(() => {
-    const el = mainRef.current;
-    if (!el) return;
-    el.style.animation = "none";
-    void el.offsetHeight; // fait repartir l'animation de zéro
-    el.style.animation = "page-enter 0.4s cubic-bezier(0.25, 0.1, 0.25, 1) forwards";
   }, [location.pathname]);
 
   return (
@@ -34,12 +24,12 @@ const Layout = () => {
       <GrainOverlay />
       <ScrollProgress />
       <Header />
-      {/* overflow-x-clip : un bloc qui attend son apparition, décalé sur le côté, ne doit pas élargir la page sur mobile. */}
+      {/* La clé change avec la page : le bloc est recréé, et son apparition rejouée.
+          overflow-x-clip : un bloc qui attend son apparition, décalé sur le côté, ne doit pas élargir la page sur mobile. */}
       <main
-        ref={mainRef}
         key={location.pathname}
         className="overflow-x-clip"
-        style={{ animation: "page-enter 0.4s cubic-bezier(0.25, 0.1, 0.25, 1) forwards" }}
+        style={{ animation: "fade-up 0.4s cubic-bezier(0.25, 0.1, 0.25, 1) forwards" }}
       >
         <Outlet />
       </main>

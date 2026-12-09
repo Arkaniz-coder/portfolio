@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { WHATSAPP } from "@/atelier/content";
+import { WHATSAPP } from "@/lib/contact";
 
 const root = process.cwd();
 const page = new DOMParser().parseFromString(readFileSync(resolve(root, "index.html"), "utf8"), "text/html");

@@ -1,4 +1,5 @@
 import { MessageCircle } from "lucide-react";
+import { WHATSAPP } from "@/lib/contact";
 
 const ContactPopup = ({ onClose }: { onClose: () => void }) => (
   <>
@@ -19,23 +20,20 @@ const ContactPopup = ({ onClose }: { onClose: () => void }) => (
         Discutons-en ensemble. Écrivez-moi sur WhatsApp, je vous réponds sous 24h.
       </p>
 
-      <div className="space-y-3">
-        <a
-          href="https://wa.me/33744882821"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-4 p-4 rounded-xl border border-border bg-card hover:border-primary/60 hover:bg-primary/5 transition-all duration-300 group"
-        >
-          <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary/20 transition-colors duration-300">
-            <MessageCircle className="w-5 h-5 text-primary" />
-          </div>
-          <div>
-            <div className="font-mono text-sm font-semibold uppercase tracking-[0.04em]">WhatsApp</div>
-            <div className="text-xs text-muted-foreground">Réponse rapide</div>
-          </div>
-        </a>
-
-      </div>
+      <a
+        href={WHATSAPP}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex items-center gap-4 p-4 rounded-xl border border-border bg-card hover:border-primary/60 hover:bg-primary/5 transition-all duration-300 group"
+      >
+        <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary/20 transition-colors duration-300">
+          <MessageCircle className="w-5 h-5 text-primary" />
+        </div>
+        <div>
+          <div className="font-mono text-sm font-semibold uppercase tracking-[0.04em]">WhatsApp</div>
+          <div className="text-xs text-muted-foreground">Réponse rapide</div>
+        </div>
+      </a>
     </div>
   </>
 );

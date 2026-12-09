@@ -39,11 +39,8 @@ const KonamiCode = () => {
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      const expected = KONAMI_SEQUENCE[index];
-      const key = e.key.toLowerCase();
-      const expectedLower = expected.toLowerCase();
-
-      if (key === expectedLower || e.key === expected) {
+      // sans tenir compte des majuscules : « B » et « b » comptent tous les deux
+      if (e.key.toLowerCase() === KONAMI_SEQUENCE[index].toLowerCase()) {
         const next = index + 1;
         if (next === KONAMI_SEQUENCE.length) {
           setTriggered(true);
