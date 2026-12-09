@@ -7,7 +7,7 @@
    La page d'accueil a en plus la sienne : src/atelier/atelier.css.
    Sommaire : 1 polices · 2 palette et base · 3 classes maison · 4 curseur
               5 barre de défilement · 6 animations · 7 mouvement réduit
-              8 message de secours
+              8 message de secours · 9 impression
    ======================================================================== */
 
 /* ------------------------------------------------------------------------
@@ -416,5 +416,53 @@ html {
 
   .secours__attente {
     display: none;
+  }
+}
+
+/* ------------------------------------------------------------------------
+   9. Impression (et « Enregistrer au format PDF »)
+      Papier blanc, texte foncé : les fonds sombres ne s'impriment pas, ou mal, et le texte crème
+      y deviendrait illisible. Les blocs qui attendaient leur apparition au défilement sortent d'emblée.
+      Les éléments fixes (en-tête, bouton de contact, bandeau cookies), qui se répéteraient sur chaque
+      feuille, portent la classe « print:hidden ». L'accueil a ses propres règles (src/atelier/atelier.css).
+   ------------------------------------------------------------------------ */
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    color: #1a1a1a !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+  }
+
+  /* l'orange du site, assombri pour rester lisible sur papier blanc */
+  .text-primary,
+  .label-mono::before {
+    color: #a8430c !important;
+  }
+
+  .text-muted-foreground {
+    color: #4a4642 !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .grain-overlay,
+  .scroll-progress,
+  .cursor-dot {
+    display: none !important;
   }
 }

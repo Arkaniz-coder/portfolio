@@ -38,7 +38,7 @@ const CookieConsent = () => {
   return (
     // Le conteneur prend toute la largeur pour l'animation, mais laisse passer les clics : seule la carte les reçoit.
     <div
-      className={`pointer-events-none fixed bottom-0 left-0 right-0 z-[60] p-4 sm:p-6 font-mono transition-all duration-300 ${
+      className={`pointer-events-none fixed bottom-0 left-0 right-0 z-[60] p-4 sm:p-6 font-mono transition-all duration-300 print:hidden ${
         animateOut
           ? "translate-y-full opacity-0"
           : "translate-y-0 opacity-100"

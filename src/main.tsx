@@ -3,7 +3,9 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App.tsx";
 import { installAnalyticsGate } from "./lib/analytics-gate";
+import { startSite } from "./lib/stale-page-reload";
 
 installAnalyticsGate();
 
-createRoot(document.getElementById("root")!).render(<App />);
+// Le site ne démarre que si sa feuille de style est là (voir startSite).
+void startSite(() => createRoot(document.getElementById("root")!).render(<App />));

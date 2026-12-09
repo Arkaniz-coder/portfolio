@@ -1,6 +1,7 @@
 // Chaque page a son propre fichier, dont le nom change à chaque mise à jour du site. Un onglet ouvert avant
 // la mise à jour demande donc un fichier qui n'existe plus, et la page resterait vide.
 // On recharge alors le site une fois : le visiteur reçoit la nouvelle version, à l'adresse qu'il demandait.
+// Même remède quand la feuille de style manque au démarrage (startSite).
 const LAST_RELOAD_KEY = "page_rechargee_le";
 // Pas plus d'un rechargement automatique par minute : si le fichier manque encore juste après,
 // l'erreur suit son cours (un message s'affiche) au lieu de recharger sans fin.
@@ -42,6 +43,28 @@ function siteAnswers(): Promise<boolean> {
 let asking: Promise<boolean> | undefined;
 
 /**
+ * Recharge le site une fois, si le site répond et qu'aucun rechargement automatique n'a eu lieu depuis une minute.
+ * Rend vrai si le rechargement est lancé (ou l'était déjà) ; faux sinon, et c'est alors à l'appelant de montrer
+ * un message.
+ */
+export async function reloadOnce(
+  reload: () => void = () => window.location.reload(),
+  reachable: () => Promise<boolean> = siteAnswers,
+): Promise<boolean> {
+  if (reloading) return true;
+  asking ??= reachable().finally(() => {
+    asking = undefined;
+  });
+  if (!(await asking)) return false;
+  // Un autre fichier manquant a pu demander le rechargement pendant l'attente de la réponse.
+  if (reloading) return true;
+  if (!claimReload()) return false;
+  reloading = true;
+  reload();
+  return true;
+}
+
+/**
  * Entoure le chargement d'une page (`() => import("./pages/…")`) : s'il échoue, le site est rechargé une fois.
  * Si l'échec se répète juste après, ou si le site ne répond pas (hors connexion), l'erreur est rendue telle quelle :
  * le message « Cette page n'a pas pu s'afficher » prend alors le relais.
@@ -53,19 +76,28 @@ export function orReloadOnce<M>(
 ): () => Promise<M> {
   return () =>
     load().catch(async (error: unknown) => {
-      if (!reloading) {
-        asking ??= reachable().finally(() => {
-          asking = undefined;
-        });
-        if (!(await asking)) throw error;
-      }
-      // Un autre fichier manquant a pu demander le rechargement pendant l'attente de la réponse.
-      if (!reloading) {
-        if (!claimReload()) throw error;
-        reloading = true;
-        reload();
-      }
+      if (!(await reloadOnce(reload, reachable))) throw error;
       // Le site se recharge : la promesse reste en attente, pour que rien d'autre ne s'affiche d'ici là.
       return new Promise<M>(() => {});
     });
+}
+
+/** Vrai si la feuille de style du site s'est appliquée : elle définit les couleurs de la page (--background). */
+const siteStylesApplied = () => getComputedStyle(document.documentElement).getPropertyValue("--background").trim() !== "";
+
+/**
+ * Démarre le site (`mount`) si sa feuille de style est là. Sans elle, le site serait illisible : il n'est pas
+ * affiché, et la page est rechargée une fois (le fichier a pu manquer un instant, pendant une mise à jour).
+ * Si le rechargement n'a pas lieu, le message de secours d'index.html, lisible même sans style, reste à l'écran.
+ */
+export async function startSite(
+  mount: () => void,
+  reload: () => void = () => window.location.reload(),
+  reachable: () => Promise<boolean> = siteAnswers,
+): Promise<void> {
+  if (siteStylesApplied()) {
+    mount();
+    return;
+  }
+  await reloadOnce(reload, reachable);
 }

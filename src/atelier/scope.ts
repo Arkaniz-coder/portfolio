@@ -37,3 +37,5 @@ export function createScope() {
   };
   return scope;
 }
+
+export type Scope = ReturnType<typeof createScope>;

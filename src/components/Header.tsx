@@ -29,7 +29,7 @@ const Header = () => {
 
   return (
     <header
-      className={`fixed top-0 z-50 w-full font-mono transition-all duration-500 ${
+      className={`fixed top-0 z-50 w-full font-mono transition-all duration-500 print:hidden ${
         scrolled
           ? "bg-background/70 backdrop-blur-2xl border-b border-border/60 shadow-[0_4px_30px_rgba(0,0,0,0.3)]"
           : "bg-transparent border-b border-transparent"

@@ -4,7 +4,8 @@ import GrainOverlay from "./GrainOverlay";
 import Footer from "./Footer";
 import ScrollProgress from "./ScrollProgress";
 import ContactPopup from "./ContactPopup";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { jumpToTop } from "@/lib/scroll";
 
 /* Cadre des pages intérieures (portfolio, FAQ, pages légales). L'accueil a sa propre mise en page.
    Le curseur, le bandeau cookies et le code Konami sont posés une fois pour tout le site, dans App.
@@ -13,11 +14,24 @@ import { useEffect, useState } from "react";
 const Layout = () => {
   const location = useLocation();
   const [contactOpen, setContactOpen] = useState(false);
+  const contactButton = useRef<HTMLButtonElement>(null);
 
   // Chaque nouvelle page s'ouvre en haut.
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    jumpToTop();
   }, [location.pathname]);
+
+  // La touche Échap referme la fenêtre de contact et rend le clavier au bouton qui l'a ouverte.
+  useEffect(() => {
+    if (!contactOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setContactOpen(false);
+      contactButton.current?.focus();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [contactOpen]);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -37,10 +51,11 @@ const Layout = () => {
 
       {/* Bouton de contact, toujours à portée de main */}
       <div
-        className="fixed bottom-6 right-6 z-50"
+        className="fixed bottom-6 right-6 z-50 print:hidden"
         style={{ animation: "contact-pop-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1s both" }}
       >
         <button
+          ref={contactButton}
           onClick={() => setContactOpen(!contactOpen)}
           className="flex items-center gap-2 bg-primary text-primary-foreground px-5 py-3 rounded-full font-mono shadow-[0_4px_20px_rgba(0,0,0,0.5)] hover:scale-105 transition-transform duration-300 text-sm font-semibold tracking-wider uppercase"
           aria-label="Contact"

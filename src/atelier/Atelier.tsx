@@ -1,4 +1,4 @@
-import { Fragment, memo, useEffect, useRef } from "react";
+import { Fragment, memo, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { resetCookieConsent } from "@/lib/cookie-consent";
 import { Chars, Decoded } from "./Chars";
@@ -76,9 +76,22 @@ const Panels = () => (
 
 const Atelier = ({ onLogoClick, onFaceClick, onDotClick }: AtelierProps) => {
   const root = useRef<HTMLDivElement>(null);
+  const [failure, setFailure] = useState<{ error: unknown } | null>(null);
 
   // Le moteur démarre quand la page est dans le document, et défait tout ce qu'il a posé quand on la quitte.
-  useEffect(() => (root.current ? startAtelier(root.current) : undefined), []);
+  useEffect(() => {
+    if (!root.current) return;
+    const report = (error: unknown) => setFailure({ error });
+    try {
+      return startAtelier(root.current, report);
+    } catch (error) {
+      report(error);
+    }
+  }, []);
+
+  // Le moteur a rencontré une erreur : elle est relancée ici pour que le cadre d'erreur des pages (ErrorBoundary)
+  // affiche son message, avec un moyen de recharger ou d'écrire, au lieu d'un écran de chargement figé.
+  if (failure) throw failure.error;
 
   return (
     <div className="atelier" ref={root}>
@@ -257,5 +270,5 @@ const Atelier = ({ onLogoClick, onFaceClick, onDotClick }: AtelierProps) => {
   );
 };
 
-// Jamais redessiné : les clics du parent arrivent par des fonctions stables.
+// Jamais redessiné en temps normal : les clics du parent arrivent par des fonctions stables.
 export default memo(Atelier);

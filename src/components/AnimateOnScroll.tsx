@@ -59,9 +59,11 @@ const AnimateOnScroll = ({ children, animation = "fadeUp", delay = 0 }: AnimateO
   const [ref, revealed] = useRevealed();
   const styles = animationStyles[animation];
 
+  // « reveal » : à l'impression, le bloc sort même s'il n'est jamais passé à l'écran (src/index.css, partie 9).
   return (
     <div
       ref={ref}
+      className="reveal"
       style={{
         ...(revealed ? styles.visible : styles.hidden),
         transition: `opacity 0.6s ${EASE} ${delay}s, transform 0.6s ${EASE} ${delay}s`,
@@ -99,6 +101,7 @@ export const StaggerItem = ({ children }: { children: ReactNode }) => {
 
   return (
     <div
+      className="reveal"
       style={{
         opacity: 0,
         transform: "translateY(30px)",

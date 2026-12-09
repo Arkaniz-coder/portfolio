@@ -68,7 +68,7 @@ const KonamiCode = () => {
       {triggered && (
         <>
           {/* Confettis */}
-          <div className="fixed inset-0 pointer-events-none z-[9999] overflow-hidden">
+          <div className="fixed inset-0 pointer-events-none z-[9999] overflow-hidden print:hidden">
             {particles.map((p) => (
               <motion.div
                 key={p.id}
@@ -104,7 +104,7 @@ const KonamiCode = () => {
 
           {/* Message */}
           <motion.div
-            className="fixed inset-0 z-[10000] flex items-center justify-center pointer-events-none"
+            className="fixed inset-0 z-[10000] flex items-center justify-center pointer-events-none print:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

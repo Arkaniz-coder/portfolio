@@ -20,7 +20,7 @@ const EasterEggToast = ({ show, emoji, eggNumber, message, onClose }: EasterEggT
 
   return (
     <div
-      className="fixed bottom-6 right-6 z-[10000] max-w-sm font-mono"
+      className="fixed bottom-6 right-6 z-[10000] max-w-sm font-mono print:hidden"
       style={{ animation: "popup-slide-up 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards" }}
     >
       <div className="glass border-primary/50 rounded-xl px-5 py-4 shadow-2xl shadow-black/50 relative overflow-hidden">

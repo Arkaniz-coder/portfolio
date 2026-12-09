@@ -5,14 +5,14 @@ const ContactPopup = ({ onClose }: { onClose: () => void }) => (
   <>
     {/* Voile derrière la fenêtre : un clic dessus la referme */}
     <div
-      className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40"
+      className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 print:hidden"
       style={{ animation: "backdrop-fade-in 0.2s ease forwards" }}
       onClick={onClose}
     />
 
     {/* Fenêtre de contact */}
     <div
-      className="fixed bottom-24 right-6 z-50 w-[calc(100vw-3rem)] max-w-sm glass rounded-2xl p-6 shadow-[0_8px_40px_rgba(0,0,0,0.5)]"
+      className="fixed bottom-24 right-6 z-50 w-[calc(100vw-3rem)] max-w-sm glass rounded-2xl p-6 shadow-[0_8px_40px_rgba(0,0,0,0.5)] print:hidden"
       style={{ animation: "popup-slide-up 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards" }}
     >
       <h3 className="text-lg font-bold uppercase tracking-[-0.02em] mb-2">Un projet en tête ?</h3>

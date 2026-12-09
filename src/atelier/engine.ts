@@ -2,17 +2,19 @@ import gsap from "gsap";
 import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
+import { jumpToTop } from "@/lib/scroll";
 import { startCarousel } from "./carousel";
 import { CONTENT, MEDIA } from "./content";
 import { clamp, smooth } from "./math";
-import { createScope } from "./scope";
+import { createScope, type Scope } from "./scope";
 
 /* Moteur de l'accueil. React dessine la page une fois ; ce fichier l'anime ensuite sans rien redessiner :
    il lit les éléments marqués « data-at » et ne change que leurs styles.
    1. défilement   2. décodage binaire   3. chargement
    4. accueil : plongée dans l'écran, menée par le défilement   5. méthode   6. réalisations   7. démarrage
    Tout ce que le moteur pose est noté dans un registre (scope.ts) : startAtelier renvoie la fonction
-   qui défait tout, appelée quand on quitte la page. */
+   qui défait tout, appelée quand on quitte la page. Une erreur pendant le démarrage ou le défilement est
+   signalée à la page (onFail), qui affiche alors un message au lieu de laisser un écran noir. */
 
 gsap.registerPlugin(ScrollTrigger, ScrambleTextPlugin);
 ScrollTrigger.config({ ignoreMobileResize: true });
@@ -43,9 +45,8 @@ const easeInOutQuart = (x: number) => (x < 0.5 ? 8 * x * x * x * x : 1 - Math.po
 // Le chargement complet ne joue qu'une fois par visite : en revenant d'une autre page, un fondu suffit.
 let loaderPlayed = false;
 
-export function startAtelier(root: HTMLElement): () => void {
+function setUp(root: HTMLElement, scope: Scope, fail: (error: unknown) => void) {
   const html = document.documentElement;
-  const scope = createScope();
   const find = <T extends HTMLElement = HTMLElement>(name: string) => root.querySelector<T>(`[data-at="${name}"]`);
   const all = (selector: string) => Array.from(root.querySelectorAll<HTMLElement>(selector));
   // une attente interrompue ne reprend jamais : la suite d'une séquence ne s'exécute pas après le départ
@@ -80,10 +81,10 @@ export function startAtelier(root: HTMLElement): () => void {
   /* La page : pas de barre de défilement, départ tout en haut à chaque arrivée. */
   html.classList.add("atelier-on");
   scope.add(() => html.classList.remove("atelier-on"));
-  // « instant » en toutes lettres : pour un retour en haut, le navigateur ne recalcule pas les styles avant de
-  // défiler. Sans ce mot, il appliquerait encore le défilement doux des pages intérieures, et l'accueil
-  // s'ouvrirait là où le visiteur avait laissé la page précédente.
-  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  // Retour en haut sans défilement doux : pour un retour en haut, le navigateur ne recalcule pas les styles avant
+  // de défiler. Il appliquerait encore le défilement doux des pages intérieures, et l'accueil s'ouvrirait là où
+  // le visiteur avait laissé la page précédente.
+  jumpToTop();
   // Le navigateur ne doit pas non plus replacer la page de lui-même (rechargement, bouton Précédent).
   // Ce réglage passe par ScrollTrigger : il en garde sa propre copie et la réapplique à chaque recalcul,
   // si bien qu'écrit directement dans « history », il serait effacé aussitôt.
@@ -149,14 +150,14 @@ export function startAtelier(root: HTMLElement): () => void {
   scroller.stop(); // pas de défilement pendant le chargement
 
   /* Liens internes : le logo (retour tout en haut) et les boutons « Étape suivante » des panneaux. */
-  function go(name: string) {
+  function go(name: string, immediate = false) {
     const y =
       name === "top"
         ? 0
         : name === "realisations"
           ? pageTop(credits)
           : pageTop(how) + stage.unit * Number(name.slice(5)); // « step:3 » : troisième panneau
-    scroller.scrollTo(y);
+    scroller.scrollTo(y, immediate);
   }
   scope.on(root, "click", (event: MouseEvent) => {
     const link = (event.target as Element).closest?.("[data-go]");
@@ -191,7 +192,8 @@ export function startAtelier(root: HTMLElement): () => void {
     const chars = charsOf(el);
     const gap = stagger ?? (parseFloat(el.dataset.decode || el.dataset.decodeScroll || "") || 0.03);
     restore(chars);
-    if (calm) {
+    // mouvement réduit, ou mise en page pour l'impression : le texte s'affiche tel quel, sans clignoter
+    if (calm || window.matchMedia("print").matches) {
       gsap.set(chars, { opacity: 1 });
       return;
     }
@@ -213,6 +215,16 @@ export function startAtelier(root: HTMLElement): () => void {
     restore(chars);
     gsap.set(chars, { opacity: 0 });
   }
+
+  // Impression demandée pendant un décodage : chaque lettre reprend aussitôt sa forme définitive, pour qu'aucun
+  // 0 ni 1 ne parte sur le papier. L'apparition des lettres, elle, continue à l'écran.
+  scope.on(window, "beforeprint", () => {
+    const chars = all(".c");
+    gsap.killTweensOf(chars, "scrambleText");
+    chars.forEach((c) => {
+      c.textContent = c.dataset.o ?? "";
+    });
+  });
 
   /* Au survol, les lettres se redécodent, chacune 20 ms après la précédente. */
   if (!calm) {
@@ -599,6 +611,26 @@ export function startAtelier(root: HTMLElement): () => void {
     };
   });
 
+  /* Clavier : le panneau dont un bouton reçoit le focus est amené à sa place, comme si l'on avait défilé jusqu'à
+     lui. Sans cela, la touche Tab atteindrait un bouton encore hors de l'écran. Le saut est immédiat : un
+     défilement doux encore en cours au Tab suivant ramènerait la page en arrière, loin de l'élément suivant.
+     Un clic de souris donne aussi le focus, mais il fait son propre déplacement : seul le focus venu du clavier
+     (:focus-visible) compte. */
+  const fromKeyboard = (el: Element) => {
+    try {
+      return el.matches(":focus-visible");
+    } catch {
+      return true; // navigateur qui ne connaît pas :focus-visible
+    }
+  };
+  scope.on(root, "focusin", (event: FocusEvent) => {
+    const panel = (event.target as Element).closest?.(".panel");
+    if (!panel?.parentElement) return;
+    track.scrollLeft = 0; // le navigateur a pu faire glisser la rangée des panneaux pour montrer le bouton
+    if (!fromKeyboard(event.target as Element)) return;
+    go("step:" + (Array.prototype.indexOf.call(panel.parentElement.children, panel) + 1), true);
+  });
+
   let slide = 0;
   function updateMethod(_time: number, dt: number) {
     stage.P = -how.getBoundingClientRect().top / stage.unit;
@@ -652,8 +684,18 @@ export function startAtelier(root: HTMLElement): () => void {
   /* --------------------------------------------------------------------------
      7. Démarrage
      -------------------------------------------------------------------------- */
-  scope.tick(updateMethod);
-  scope.tick(updateHome);
+  // à chaque image : une erreur est signalée à la page au lieu de se répéter en silence
+  const guarded =
+    (fn: gsap.TickerCallback): gsap.TickerCallback =>
+    (...args) => {
+      try {
+        fn(...args);
+      } catch (error) {
+        fail(error);
+      }
+    };
+  scope.tick(guarded(updateMethod));
+  scope.tick(guarded(updateHome));
 
   // l'ordinateur 3D arrive à part : la page n'attend pas ses 500 Ko pour s'afficher
   let stopComputer: (() => void) | undefined;
@@ -702,12 +744,34 @@ export function startAtelier(root: HTMLElement): () => void {
     scroller.scrollTo(y, true);
   } else {
     // la police d'abord (1,5 s au plus), puis le chargement, puis l'accueil
-    Promise.race([document.fonts.ready, wait(1500)]).then(() => {
-      if (scope.over) return; // la page a été quittée entre-temps
-      ScrollTrigger.refresh();
-      runLoader().then(startHome);
-    });
+    Promise.race([document.fonts.ready, wait(1500)])
+      .then(() => {
+        if (scope.over) return; // la page a été quittée entre-temps
+        ScrollTrigger.refresh();
+        return runLoader().then(startHome);
+      })
+      .catch(fail);
   }
+}
 
+/**
+ * Démarre l'accueil dans `root`. Renvoie la fonction qui défait tout.
+ * Une erreur au démarrage est levée tout de suite, après avoir défait ce qui était déjà posé ; une erreur plus
+ * tardive (chargement, défilement) est confiée une seule fois à `onFail`.
+ */
+export function startAtelier(root: HTMLElement, onFail: (error: unknown) => void): () => void {
+  const scope = createScope();
+  let failed = false;
+  const fail = (error: unknown) => {
+    if (failed || scope.over) return;
+    failed = true;
+    onFail(error);
+  };
+  try {
+    setUp(root, scope, fail);
+  } catch (error) {
+    scope.end();
+    throw error;
+  }
   return () => scope.end();
 }

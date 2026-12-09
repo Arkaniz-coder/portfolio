@@ -5,7 +5,7 @@
    sur les autres pages du site.
    Sommaire : 1 page · 2 jetons et base · 3 logo fixe · 4 chargement · 5 accueil
               6 écran (message, méthode, 3D) · 7 réalisations · 8 tablette et mobile
-              9 mouvement réduit
+              9 mouvement réduit · 10 impression
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -370,7 +370,10 @@ html.lenis.lenis-stopped { overflow: clip; }
     bottom: 0;
     z-index: 2;
     display: block;
+    /* « clip » plutôt que « hidden » : le cadre ne peut pas défiler, même quand la touche Tab vise un panneau
+       encore hors de vue (sinon le navigateur le décale, et les panneaux disparaissent pour la suite) */
     overflow: hidden;
+    overflow: clip;
     background: var(--at-bg);
     border-top: 1px solid var(--at-line);
   }
@@ -388,7 +391,8 @@ html.lenis.lenis-stopped { overflow: clip; }
   .atelier .panel__grid { grid-template-columns: 9vw minmax(0, 1fr); }
   .atelier .panel__rule { margin-left: 9vw; }
   .atelier .panel__num, .atelier .panel__word { margin-top: calc(var(--at-vh) * 2.4); }
-  .atelier .panel__word { font-size: 20vw; }
+  /* le mot géant suit aussi la hauteur : sur un écran peu haut, il laisse la place à la description */
+  .atelier .panel__word { font-size: min(20vw, calc(var(--at-vh) * 15)); }
   .atelier .panel__copy { margin-top: calc(var(--at-vh) * 2.6); text-wrap: pretty; }
   .atelier .panel__copy br { display: none; } /* colonne étroite : le texte se coupe où il veut */
 
@@ -401,13 +405,20 @@ html.lenis.lenis-stopped { overflow: clip; }
   .atelier .home__corner { font-size: 10.5px; }
 
   .atelier .about__text { font-size: 7.6vw; }
-  .atelier .panel__word { font-size: 24vw; }
+  .atelier .panel__word { font-size: min(24vw, calc(var(--at-vh) * 15)); }
   .atelier .panel__copy { font-size: 13px; }
 
   .atelier .credits__title { font-size: 12.4vw; }
   .atelier .cell { width: 70vw; }
   .atelier .cell__meta { flex-direction: column; gap: 4px; }
   .atelier .foot { justify-content: flex-start; }
+}
+
+/* Écran large mais peu haut (téléphone couché, ordinateur très zoomé) : la moitié basse serait trop courte
+   pour un panneau. L'ordinateur 3D prend la moitié gauche, les panneaux la moitié droite, sur toute la hauteur. */
+@media (max-width: 990px) and (max-height: 560px) and (orientation: landscape) {
+  .atelier .scene { width: 50%; height: 100%; }
+  .atelier .track { top: 0; left: 50%; border-top: 0; border-left: 1px solid rgba(242, 237, 230, .08); }
 }
 
 /* --------------------------------------------------------------------------
@@ -417,4 +428,43 @@ html.lenis.lenis-stopped { overflow: clip; }
   .atelier .home__grain, .atelier .crt-bg::after, .atelier .crt-glow, .atelier .home__boot .caret { animation: none; }
   .atelier .cell__meta { transition: none; }
   .atelier .stage-dive { height: 50vh; } /* pas de plongée vidéo : un simple fondu, sur une distance courte */
+}
+
+/* --------------------------------------------------------------------------
+   10. Impression : l'accueil devient une page simple, lue de haut en bas
+   (couleurs du papier : voir la partie 9 de src/index.css)
+   -------------------------------------------------------------------------- */
+@media print {
+  /* calques fixes, vidéos, ordinateur 3D, bandeau défilant : rien de cela n'a de sens sur papier */
+  .atelier .loader, .atelier .home, .atelier .crt-bg, .atelier .crt-glow, .atelier .scene,
+  .atelier .track, .atelier .stage-dive, .atelier .stage-spacer, .atelier .marquee, .atelier .panel__next { display: none !important; }
+
+  /* le logo, le message, puis les quatre étapes reprennent le fil de la page */
+  .atelier .nav, .atelier .stage, .atelier .stage-scroll, .atelier .how, .atelier .about, .atelier .panel {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+  }
+  .atelier .nav { padding: 0 0 12mm; }
+  .atelier .about { display: block; padding: 0 0 12mm; opacity: 1 !important; visibility: visible !important; filter: none !important; }
+  .atelier .about__text { max-width: none; font-size: 20pt; text-align: left; }
+  .atelier .about__text .ico, .atelier .about__text .face { filter: none; }
+  .atelier .c { opacity: 1 !important; }
+  .atelier .how .panel { display: flex !important; padding: 0 0 10mm !important; border: 0 !important; break-inside: avoid; }
+  /* « Comment ça marche » une seule fois, au-dessus de la première étape, et sans la barre d'avancement */
+  .atelier .panel__bar, .atelier .how .panel + .panel .panel__label { display: none !important; }
+  .atelier .panel__word { font-size: 36pt; }
+  .atelier .panel__copy { font-size: 12pt; }
+
+  /* les réalisations, côte à côte, sans glissement */
+  .atelier .credits { padding: 4mm 0 0; overflow: visible; }
+  .atelier .credits__title { font-size: 28pt; text-align: left; }
+  .atelier .carousel__slider { flex-wrap: wrap; width: auto; transform: none !important; }
+  .atelier .cell { width: 30%; margin: 0 3% 6mm 0; transform: none !important; break-inside: avoid; }
+  .atelier .cell__meta { opacity: 1 !important; }
+  .atelier .poster--call p { font-size: 13pt; }
+  .atelier .foot { margin: 6mm 0 0; }
 }

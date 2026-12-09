@@ -1,6 +1,7 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ErrorBoundary, PageError } from "@/components/ErrorBoundary";
+import { WHATSAPP } from "@/lib/contact";
 
 // Une page dont l'affichage échoue, comme le ferait un fichier de page introuvable.
 const BrokenPage = (): never => {
@@ -39,6 +40,15 @@ describe("page qui ne s'affiche pas", () => {
     );
     expect(screen.getByRole("button", { name: /recharger/i })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /accueil/i })).toHaveAttribute("href", "/");
+  });
+
+  it("donne aussi un moyen d'écrire, si recharger ne suffit pas", () => {
+    render(
+      <ErrorBoundary fallback={<PageError />}>
+        <BrokenPage />
+      </ErrorBoundary>,
+    );
+    expect(screen.getByRole("link", { name: /whatsapp/i })).toHaveAttribute("href", WHATSAPP);
   });
 
   it("laisse le reste du site en place quand seul un élément secondaire échoue", () => {
